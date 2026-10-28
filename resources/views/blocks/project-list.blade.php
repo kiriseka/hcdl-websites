@@ -41,7 +41,11 @@
                                             </p>
                                         @endif
                                         @if ($project->description)
-                                            <p class="mt-2 text-sm text-ink-600">{{ $project->description }}</p>
+                                            <div x-data="{ open: false, clamped: false }" x-init="$nextTick(() => clamped = $refs.text.scrollHeight > $refs.text.clientHeight + 1)" class="mt-3 rounded-lg border-l-2 border-brand-300 bg-brand-50/50 px-3.5 py-2.5">
+                                                <p class="text-[11px] font-semibold tracking-wide text-brand-800 uppercase">{{ __('site.projects.about') }}</p>
+                                                <p x-ref="text" :class="open ? '' : 'line-clamp-3'" class="mt-1 text-sm leading-relaxed whitespace-pre-line text-ink-700">{{ $project->description }}</p>
+                                                <button type="button" x-cloak x-show="clamped || open" x-on:click="open = ! open" class="mt-1 text-xs font-semibold text-brand-700 hover:text-brand-900" x-text="open ? @js(__('site.show_less')) : @js(__('site.read_more'))"></button>
+                                            </div>
                                         @endif
                                     </div>
                                 </div>

@@ -8,6 +8,7 @@ use App\Filament\Resources\MemberGroups\Pages\EditMemberGroup;
 use App\Filament\Resources\MemberGroups\Pages\ListMemberGroups;
 use App\Models\MemberGroup;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
@@ -47,6 +48,10 @@ class MemberGroupResource extends Resource
             ])
             ->defaultSort('sort')
             ->reorderable('sort')
+            ->reorderRecordsTriggerAction(fn (Action $action, bool $isReordering): Action => $action
+                ->button()
+                ->label($isReordering ? 'Done' : 'Change order'))
+            ->description('Groups appear on the members pages in this order. Click "Change order", then drag the rows.')
             ->paginated(false)
             ->recordActions([
                 EditAction::make(),

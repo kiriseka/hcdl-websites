@@ -9,6 +9,7 @@ return [
     'back' => 'Back',
     'view_all' => 'View all',
     'read_more' => 'Read more',
+    'show_less' => 'Show less',
 
     'members' => [
         'interests' => 'Research interests',
@@ -46,6 +47,10 @@ return [
         'pdf' => 'PDF',
         'link' => 'Link',
         'count' => ':count item|:count items',
+    ],
+
+    'projects' => [
+        'about' => 'About this project',
     ],
 
     'stats' => [

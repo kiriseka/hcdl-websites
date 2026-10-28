@@ -19,7 +19,7 @@ class ProjectGroupFactory extends Factory
     {
         return [
             'title' => ['en' => fake()->sentence()],
-            'sort' => 0,
+            'sort' => null,
         ];
     }
 }

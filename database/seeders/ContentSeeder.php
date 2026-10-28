@@ -242,7 +242,6 @@ class ContentSeeder extends Seeder
     {
         [$intro] = $this->data('about');
         $categories = $this->publicationCategoryIds;
-        $studentGroups = array_values(array_diff_key($this->memberGroupIds, ['director' => true]));
 
         $pages = [
             'home' => [
@@ -298,7 +297,7 @@ class ContentSeeder extends Seeder
                 'title' => ['ko' => '구성원', 'en' => 'Current Members'],
                 'content' => [$this->block('member_list', [
                     'status' => MemberStatus::Current->value,
-                    'groups' => $studentGroups,
+                    'hidden_groups' => [$this->memberGroupIds['director']],
                     'layout' => 'cards',
                     'group_headings' => true,
                 ])],

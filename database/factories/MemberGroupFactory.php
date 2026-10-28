@@ -19,7 +19,7 @@ class MemberGroupFactory extends Factory
     {
         return [
             'name' => ['ko' => '박사과정', 'en' => 'Ph.D. Students'],
-            'sort' => 0,
+            'sort' => null,
         ];
     }
 }

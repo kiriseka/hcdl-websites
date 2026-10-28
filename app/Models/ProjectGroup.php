@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AppendsToSortOrder;
 use Database\Factories\ProjectGroupFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use Spatie\Translatable\HasTranslations;
 class ProjectGroup extends Model
 {
     /** @use HasFactory<ProjectGroupFactory> */
-    use HasFactory, HasTranslations;
+    use AppendsToSortOrder, HasFactory, HasTranslations;
 
     /** @var list<string> */
     public array $translatable = ['title'];

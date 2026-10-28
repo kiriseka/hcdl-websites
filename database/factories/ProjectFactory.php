@@ -23,7 +23,7 @@ class ProjectFactory extends Factory
             'title' => ['en' => fake()->sentence()],
             'sponsor' => ['en' => fake()->company()],
             'period' => '2024-2025',
-            'sort' => 0,
+            'sort' => null,
             'is_visible' => true,
         ];
     }

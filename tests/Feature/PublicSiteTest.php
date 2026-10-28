@@ -2,8 +2,10 @@
 
 use App\Models\Album;
 use App\Models\Member;
+use App\Models\MemberGroup;
 use App\Models\NewsPost;
 use App\Models\Page;
+use App\Models\Project;
 use Database\Seeders\ContentSeeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -68,4 +70,33 @@ it('falls back to the other language when a translation is missing', function ()
 
 it('ignores unsupported locales', function () {
     $this->get('/locale/fr')->assertNotFound();
+});
+
+it('shows newly added member groups on the members page in their set order', function () {
+    $integrated = MemberGroup::factory()->create(['name' => ['ko' => '석박사 통합과정', 'en' => 'Integrated M.S.-Ph.D.']]);
+    Member::factory()->create(['member_group_id' => $integrated->id, 'name' => ['en' => 'New Student']]);
+
+    $phd = MemberGroup::query()->where('name->en', 'Ph.D. Students')->first();
+    $ms = MemberGroup::query()->where('name->en', 'M.S. Students')->first();
+    $integrated->update(['sort' => $phd->sort]);
+    $phd->update(['sort' => $phd->sort - 1]);
+
+    $this->get('/members')
+        ->assertOk()
+        ->assertSee('New Student')
+        ->assertSeeInOrder([$phd->name, '석박사 통합과정', $ms->name])
+        ->assertDontSee(route('members.show', 'sangwoo-bahn'));
+});
+
+it('appends new records to the end of the sort order', function () {
+    $last = MemberGroup::query()->max('sort');
+
+    expect(MemberGroup::factory()->create()->sort)->toBe($last + 1)
+        ->and(MemberGroup::factory()->create(['sort' => 0])->sort)->toBe(0);
+});
+
+it('shows the brief explanation of a project', function () {
+    Project::query()->first()->update(['description' => ['ko' => '사용자 조사와 사용성 평가를 수행했습니다.']]);
+
+    $this->get('/projects')->assertOk()->assertSee('사용자 조사와 사용성 평가를 수행했습니다.');
 });

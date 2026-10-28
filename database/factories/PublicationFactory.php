@@ -22,7 +22,7 @@ class PublicationFactory extends Factory
             'publication_category_id' => PublicationCategory::factory(),
             'year' => fake()->numberBetween(2005, 2026),
             'citation' => fake()->sentence(12),
-            'sort' => 0,
+            'sort' => null,
             'is_visible' => true,
         ];
     }

@@ -23,7 +23,7 @@ class MenuItemFactory extends Factory
             'type' => MenuItemType::Url,
             'url' => fake()->url(),
             'is_visible' => true,
-            'sort' => 0,
+            'sort' => null,
         ];
     }
 }

@@ -9,6 +9,7 @@ return [
     'back' => '뒤로',
     'view_all' => '전체 보기',
     'read_more' => '자세히 보기',
+    'show_less' => '접기',
 
     'members' => [
         'interests' => '연구 관심 분야',
@@ -46,6 +47,10 @@ return [
         'pdf' => 'PDF',
         'link' => '링크',
         'count' => ':count편',
+    ],
+
+    'projects' => [
+        'about' => '과제 소개',
     ],
 
     'stats' => [

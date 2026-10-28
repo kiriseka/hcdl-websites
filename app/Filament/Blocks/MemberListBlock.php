@@ -37,13 +37,18 @@ class MemberListBlock extends PageBlock
                 ->options(MemberStatus::class)
                 ->default(MemberStatus::Current->value)
                 ->required(),
+            Select::make('hidden_groups')
+                ->label('Hide these groups')
+                ->helperText('Every other group is shown, including groups you add later. Change the group order under Lab → Member groups.')
+                ->multiple()
+                ->options(fn () => MemberGroup::query()->orderBy('sort')->get()->pluck('name', 'id')),
             Select::make('groups')
                 ->label('Only these groups')
-                ->helperText('Leave empty to show every group.')
+                ->helperText('Optional. When set, only these groups are shown and new groups must be added here.')
                 ->multiple()
                 ->options(fn () => MemberGroup::query()->orderBy('sort')->get()->pluck('name', 'id')),
             Select::make('layout')
-                ->options(['cards' => 'Cards with photos', 'detailed' => 'Detailed rows (education, thesis…)'])
+                ->options(['cards' => 'Cards with photos', 'detailed' => 'Detailed cards (education, thesis…)'])
                 ->default('cards')
                 ->required(),
             Toggle::make('group_headings')->label('Show group headings')->default(true),
@@ -57,12 +62,17 @@ class MemberListBlock extends PageBlock
             ->with('group')
             ->where('status', $data['status'] ?? MemberStatus::Current->value)
             ->when(filled($data['groups'] ?? null), fn (Builder $query) => $query->whereIn('member_group_id', $data['groups']))
+            ->when(filled($data['hidden_groups'] ?? null), fn (Builder $query) => $query->where(
+                fn (Builder $query) => $query->whereNull('member_group_id')->orWhereNotIn('member_group_id', $data['hidden_groups'])
+            ))
             ->orderBy('sort')
             ->get();
 
-        $groups = $members
-            ->groupBy(fn (Member $member): int => $member->member_group_id ?? 0)
-            ->sortBy(fn ($members): int => $members->first()->group?->sort ?? PHP_INT_MAX);
+        $groups = ($data['group_headings'] ?? true)
+            ? $members
+                ->groupBy(fn (Member $member): int => $member->member_group_id ?? 0)
+                ->sortBy(fn ($members): int => $members->first()->group?->sort ?? PHP_INT_MAX)
+            : collect([$members])->filter(fn ($members): bool => $members->isNotEmpty());
 
         return ['data' => $data, 'groups' => $groups];
     }

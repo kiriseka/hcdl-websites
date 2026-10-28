@@ -20,7 +20,7 @@ class ResearchAreaFactory extends Factory
         return [
             'title' => ['en' => fake()->words(3, true)],
             'description' => ['en' => fake()->paragraph()],
-            'sort' => 0,
+            'sort' => null,
         ];
     }
 }

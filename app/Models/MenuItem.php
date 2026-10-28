@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\MenuItemType;
+use App\Models\Concerns\AppendsToSortOrder;
 use Database\Factories\MenuItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,7 +17,7 @@ use Spatie\Translatable\HasTranslations;
 class MenuItem extends Model
 {
     /** @use HasFactory<MenuItemFactory> */
-    use HasFactory, HasTranslations;
+    use AppendsToSortOrder, HasFactory, HasTranslations;
 
     /** @var list<string> */
     public array $translatable = ['label'];

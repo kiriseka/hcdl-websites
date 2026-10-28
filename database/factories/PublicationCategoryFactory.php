@@ -19,7 +19,7 @@ class PublicationCategoryFactory extends Factory
     {
         return [
             'name' => ['en' => 'International Journals'],
-            'sort' => 0,
+            'sort' => null,
         ];
     }
 }

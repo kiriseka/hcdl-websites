@@ -20,6 +20,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -53,7 +54,10 @@ class ProjectResource extends Resource
                 Bilingual::make('title', fn (string $name) => Textarea::make($name)->rows(2), required: true),
                 Bilingual::make('sponsor', fn (string $name) => TextInput::make($name), 'Sponsor / client'),
                 TextInput::make('period')->label('Years')->placeholder('2019-2023'),
-                Bilingual::make('description', fn (string $name) => Textarea::make($name)->rows(3), 'Description (optional)'),
+                Bilingual::make('description', fn (string $name) => Textarea::make($name)
+                    ->rows(4)
+                    ->maxLength(1000)
+                    ->helperText('Two or three sentences on what the lab did in this project. Shown under the title on the website.'), 'Brief explanation'),
                 Fields::visible(),
             ])
             ->columns(1);
@@ -68,6 +72,11 @@ class ProjectResource extends Resource
                     ->searchable(query: Bilingual::search(['title', 'sponsor']))
                     ->wrap()
                     ->description(fn (Project $record): ?string => collect([$record->sponsor, $record->period])->filter()->implode(' · ')),
+                IconColumn::make('has_description')
+                    ->label('Explained')
+                    ->state(fn (Project $record): bool => filled($record->description))
+                    ->boolean()
+                    ->toggleable(),
                 TextColumn::make('group.title')->label('Period')->limit(40)->toggleable(),
                 ToggleColumn::make('is_visible')->label('Visible'),
             ])

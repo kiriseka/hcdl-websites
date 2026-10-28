@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AppendsToSortOrder;
 use Database\Factories\PublicationFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Publication extends Model
 {
     /** @use HasFactory<PublicationFactory> */
-    use HasFactory;
+    use AppendsToSortOrder, HasFactory;
 
     /**
      * @return BelongsTo<PublicationCategory, $this>

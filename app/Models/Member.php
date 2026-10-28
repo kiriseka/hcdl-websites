@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\MemberStatus;
+use App\Models\Concerns\AppendsToSortOrder;
 use App\Models\Concerns\GeneratesSlug;
 use Database\Factories\MemberFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -20,7 +21,7 @@ use Spatie\Translatable\HasTranslations;
 class Member extends Model
 {
     /** @use HasFactory<MemberFactory> */
-    use GeneratesSlug, HasFactory, HasTranslations;
+    use AppendsToSortOrder, GeneratesSlug, HasFactory, HasTranslations;
 
     /** @var list<string> */
     public array $translatable = ['name', 'position', 'affiliation', 'interests'];

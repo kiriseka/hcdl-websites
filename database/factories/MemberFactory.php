@@ -27,7 +27,7 @@ class MemberFactory extends Factory
             'interests' => ['en' => 'HCI, UX'],
             'sections' => [],
             'links' => [],
-            'sort' => 0,
+            'sort' => null,
             'is_visible' => true,
         ];
     }
