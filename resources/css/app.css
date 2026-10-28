@@ -1,9 +1,106 @@
 @import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+@plugin '@tailwindcss/typography';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Pretendard Variable', Pretendard, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo',
+        'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+    /* Brick red sampled from the lab logo, with a warm ink and paper palette around it. */
+    --color-brand-50: #fbf4f4;
+    --color-brand-100: #f6e6e5;
+    --color-brand-200: #edcfcd;
+    --color-brand-300: #dfaba8;
+    --color-brand-400: #cb7e7a;
+    --color-brand-500: #b45a55;
+    --color-brand-600: #a1443f;
+    --color-brand-700: #953735;
+    --color-brand-800: #7a2e2c;
+    --color-brand-900: #642a28;
+    --color-brand-950: #371312;
+
+    --color-ink-50: #f7f6f4;
+    --color-ink-100: #eeece8;
+    --color-ink-200: #dcd8d1;
+    --color-ink-300: #c2bcb1;
+    --color-ink-400: #9d968a;
+    --color-ink-500: #7b746a;
+    --color-ink-600: #625c54;
+    --color-ink-700: #4d4842;
+    --color-ink-800: #2f2c29;
+    --color-ink-900: #1f1d1b;
+    --color-ink-950: #141312;
+
+    --color-paper: #faf9f7;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scroll-padding-top: 5.5rem;
+    }
+
+    body {
+        @apply bg-paper text-ink-900 antialiased;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-600;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold tracking-[0.18em] text-brand-700 uppercase;
+    }
+
+    .section-title {
+        @apply text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+    }
+
+    .btn-primary {
+        @apply bg-brand-700 text-white shadow-sm hover:bg-brand-800;
+    }
+
+    .btn-secondary {
+        @apply bg-white/80 text-ink-900 ring-1 ring-ink-200 hover:bg-white hover:ring-ink-300;
+    }
+
+    .card {
+        @apply rounded-2xl bg-white ring-1 ring-ink-200/70 transition;
+    }
+
+    .rich-text {
+        @apply prose prose-ink max-w-none prose-headings:tracking-tight prose-a:text-brand-700 prose-a:underline-offset-2 prose-strong:text-ink-950 prose-li:my-1;
+    }
+}
+
+@utility prose-ink {
+    --tw-prose-body: var(--color-ink-700);
+    --tw-prose-headings: var(--color-ink-950);
+    --tw-prose-links: var(--color-brand-700);
+    --tw-prose-bold: var(--color-ink-950);
+    --tw-prose-bullets: var(--color-brand-400);
+    --tw-prose-counters: var(--color-ink-500);
+    --tw-prose-quotes: var(--color-ink-800);
+    --tw-prose-quote-borders: var(--color-brand-200);
+    --tw-prose-hr: var(--color-ink-200);
 }

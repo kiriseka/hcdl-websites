@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Spatie\Translatable\Facades\Translatable;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Translatable::fallback(
+            fallbackLocale: config('app.fallback_locale'),
+            fallbackAny: true,
+        )->locales(array_keys(config('app.supported_locales')));
     }
 }
