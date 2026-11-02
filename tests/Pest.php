@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,7 +17,7 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -44,7 +46,20 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * A URL inside the (secret) admin panel path.
+ */
+function adminUrl(string $path = ''): string
 {
-    // ..
+    return '/'.config('admin.path').$path;
+}
+
+/**
+ * A user holding the given role, with the default roles and permissions seeded.
+ */
+function userWithRole(string $role): User
+{
+    test()->seed(RolesAndPermissionsSeeder::class);
+
+    return tap(User::factory()->create())->assignRole($role);
 }

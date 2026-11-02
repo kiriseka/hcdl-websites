@@ -82,6 +82,21 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Supported Site Locales
+    |--------------------------------------------------------------------------
+    |
+    | The languages visitors can switch between on the public site. Every
+    | translatable field in the admin panel offers one tab per locale.
+    |
+    */
+
+    'supported_locales' => [
+        'ko' => '한국어',
+        'en' => 'English',
+    ],
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*
