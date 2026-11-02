@@ -22,7 +22,9 @@ class PageForm
                     ->schema([
                         Bilingual::make('title', fn (string $name) => TextInput::make($name)->maxLength(160), required: true),
                         Fields::slug()
-                            ->notIn([...config('admin.reserved_slugs'), config('admin.path')])
+                            ->notIn(fn (?Page $record): array => $record?->isHome()
+                                ? []
+                                : [...config('admin.reserved_slugs'), config('admin.path')])
                             ->disabled(fn (?Page $record): bool => $record?->isHome() ?? false)
                             ->dehydrated(fn (?Page $record): bool => ! ($record?->isHome() ?? false))
                             ->helperText(fn (?Page $record): string => $record?->isHome()
