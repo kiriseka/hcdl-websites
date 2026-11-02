@@ -34,3 +34,20 @@ it('refuses accounts without a role', function () {
         ->get(adminUrl())
         ->assertForbidden();
 });
+
+it('builds HTTPS URLs behind the local Cloudflare tunnel', function () {
+    $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])
+        ->withHeaders(['X-Forwarded-Proto' => 'https', 'X-Forwarded-Host' => 'hcdl.example.com', 'X-Forwarded-For' => '203.0.113.7'])
+        ->get(adminUrl('/login'))
+        ->assertOk()
+        ->assertSee('https://hcdl.example.com/livewire', escape: false)
+        ->assertDontSee('http://hcdl.example.com', escape: false);
+});
+
+it('ignores forwarded headers from anyone but the local tunnel', function () {
+    $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.20'])
+        ->withHeaders(['X-Forwarded-Proto' => 'https', 'X-Forwarded-Host' => 'evil.example.com'])
+        ->get(adminUrl('/login'))
+        ->assertOk()
+        ->assertDontSee('evil.example.com', escape: false);
+});
