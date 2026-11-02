@@ -13,6 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // The site is served through a Cloudflare tunnel whose connector runs on the same machine and
+        // forwards plain HTTP, so trust its X-Forwarded-* headers to get HTTPS URLs and real client IPs.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+
         $middleware->web(append: [
             SetLocale::class,
         ]);
