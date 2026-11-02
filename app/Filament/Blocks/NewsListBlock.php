@@ -46,7 +46,7 @@ class NewsListBlock extends PageBlock
 
         return [
             'data' => $data,
-            'posts' => $limit > 0 ? $query->limit($limit)->get() : $query->paginate(9),
+            'posts' => $limit > 0 ? $query->limit($limit)->get() : $query->paginate(9, pageName: 'news_page'),
         ];
     }
 }

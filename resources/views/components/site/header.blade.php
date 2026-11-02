@@ -10,7 +10,13 @@
 
 {{-- "contents" keeps the header sticky while letting the mobile drawer sit outside its backdrop-blur,
      which would otherwise become the containing block of the fixed drawer. --}}
-<div x-data="{ mobileOpen: false }" x-on:keydown.escape.window="mobileOpen = false" class="contents">
+<div
+    x-data="{ mobileOpen: false }"
+    x-effect="document.body.classList.toggle('overflow-hidden', mobileOpen)"
+    x-on:keydown.escape.window="mobileOpen = false"
+    x-on:resize.window="if (window.innerWidth >= 1024) mobileOpen = false"
+    class="contents"
+>
 <header class="sticky top-0 z-40 border-b border-ink-200/70 bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
     <div class="container-page flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         <a href="{{ route('home') }}" class="group flex min-w-0 items-center gap-3" aria-label="{{ $labName }}">
@@ -96,7 +102,7 @@
             <button
                 type="button"
                 class="grid size-10 place-items-center rounded-full text-ink-800 ring-1 ring-ink-200 transition hover:bg-ink-100 lg:hidden"
-                x-on:click="mobileOpen = ! mobileOpen; document.body.classList.toggle('overflow-hidden', mobileOpen)"
+                x-on:click="mobileOpen = ! mobileOpen"
                 x-bind:aria-expanded="mobileOpen"
                 aria-controls="mobile-menu"
             >

@@ -50,7 +50,9 @@ class PublicationCategoryResource extends Resource
             ->paginated(false)
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()
+                    ->disabled(fn (PublicationCategory $record): bool => $record->publications()->exists())
+                    ->tooltip(fn (PublicationCategory $record): ?string => $record->publications()->exists() ? 'Move or delete its publications first' : null),
             ]);
     }
 

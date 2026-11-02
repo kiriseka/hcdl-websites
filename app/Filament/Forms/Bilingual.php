@@ -7,7 +7,6 @@ use Closure;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
-use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
@@ -35,9 +34,12 @@ class Bilingual
                 ->schema([
                     $field("{$name}.{$locale}")
                         ->label($label)
-                        ->required(fn (Get $get): bool => $required && collect($otherLocales)->every(
-                            fn (string $other): bool => blank($get("{$name}.{$other}")),
-                        )),
+                        // A server-side rule, not required(): the browser would otherwise refuse to submit
+                        // while this locale's (possibly hidden) tab is empty, even with the other one filled.
+                        ->when($required, fn (Field $field): Field => $field
+                            ->requiredWithoutAll(array_map(fn (string $other): string => "{$name}.{$other}", $otherLocales))
+                            ->validationMessages(['required_without_all' => 'Fill in the :attribute in at least one language.'])
+                            ->markAsRequired()),
                 ]);
         }
 

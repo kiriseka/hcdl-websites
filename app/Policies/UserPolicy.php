@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
@@ -24,14 +25,22 @@ class UserPolicy
         return $authUser->can('Create:User');
     }
 
-    public function update(AuthUser $authUser): bool
+    /**
+     * Only super admins may change a super admin's account, so an admin cannot take one over.
+     */
+    public function update(AuthUser $authUser, User $user): bool
     {
-        return $authUser->can('Update:User');
+        return $authUser->can('Update:User') && ! $this->isProtectedSuperAdmin($authUser, $user);
     }
 
-    public function delete(AuthUser $authUser): bool
+    /**
+     * Nobody deletes their own account, and only super admins delete a super admin.
+     */
+    public function delete(AuthUser $authUser, User $user): bool
     {
-        return $authUser->can('Delete:User');
+        return $authUser->can('Delete:User')
+            && ! $authUser->is($user)
+            && ! $this->isProtectedSuperAdmin($authUser, $user);
     }
 
     public function deleteAny(AuthUser $authUser): bool
@@ -67,5 +76,12 @@ class UserPolicy
     public function reorder(AuthUser $authUser): bool
     {
         return $authUser->can('Reorder:User');
+    }
+
+    private function isProtectedSuperAdmin(AuthUser $authUser, User $user): bool
+    {
+        $superAdmin = config('filament-shield.super_admin.name');
+
+        return $user->hasRole($superAdmin) && ! $authUser->hasRole($superAdmin);
     }
 }

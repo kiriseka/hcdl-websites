@@ -46,7 +46,7 @@ class AlbumGridBlock extends PageBlock
 
         return [
             'data' => $data,
-            'albums' => $limit > 0 ? $query->limit($limit)->get() : $query->paginate(12),
+            'albums' => $limit > 0 ? $query->limit($limit)->get() : $query->paginate(12, pageName: 'albums_page'),
         ];
     }
 }

@@ -29,7 +29,7 @@ it('requires a title in at least one language', function () {
     Livewire::test(CreatePage::class)
         ->fillForm(['title' => ['ko' => '', 'en' => ''], 'slug' => 'empty'])
         ->call('create')
-        ->assertHasFormErrors(['title.ko' => 'required', 'title.en' => 'required']);
+        ->assertHasFormErrors(['title.ko' => 'required_without_all', 'title.en' => 'required_without_all']);
 
     Livewire::test(CreatePage::class)
         ->fillForm(['title' => ['ko' => '', 'en' => 'Only English'], 'slug' => 'only-english'])

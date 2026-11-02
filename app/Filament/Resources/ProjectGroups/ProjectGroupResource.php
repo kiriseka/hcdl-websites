@@ -52,7 +52,9 @@ class ProjectGroupResource extends Resource
             ->paginated(false)
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()
+                    ->disabled(fn (ProjectGroup $record): bool => $record->projects()->exists())
+                    ->tooltip(fn (ProjectGroup $record): ?string => $record->projects()->exists() ? 'Move or delete its projects first' : null),
             ]);
     }
 
