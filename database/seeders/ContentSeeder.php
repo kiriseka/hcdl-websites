@@ -21,6 +21,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * The content of the lab's former Wix site, rebuilt as editable pages, menus and records.
@@ -29,6 +30,26 @@ use Illuminate\Support\Facades\Storage;
  */
 class ContentSeeder extends Seeder
 {
+    /**
+     * Bundled sponsor logos (seeders/assets/projects/{key}.png) and the words that identify each sponsor
+     * in a project's lowercased, space-free sponsor name.
+     *
+     * @var array<string, list<string>>
+     */
+    private const SPONSOR_LOGOS = [
+        'lg-electronics' => ['lg전자', '엘지전자', 'lgelectronics'],
+        'samsung-electronics' => ['삼성전자', 'samsungelectronics'],
+        'hyundai-ngv' => ['ngv'],
+        'hyundai-motor' => ['현대자동차', 'hyundaimotor'],
+        'nrf' => ['한국연구재단', 'nationalresearchfoundationofkorea'],
+        'kats' => ['기술표준원'],
+        'mohw' => ['보건복지부'],
+        'kaeri' => ['한국원자력연구소'],
+        'keit' => ['한국산업기술평가관리원'],
+        'seoul-digital-foundation' => ['서울디지털재단'],
+        'nfs' => ['국립과학수사연구원'],
+    ];
+
     /** @var array<string, int> */
     private array $memberIds = [];
 
@@ -181,9 +202,32 @@ class ContentSeeder extends Seeder
             $projectGroup = ProjectGroup::query()->create(['title' => $group['title'], 'sort' => $groupSort + 1]);
 
             foreach ($group['items'] as $sort => $project) {
-                Project::query()->create([...$project, 'project_group_id' => $projectGroup->id, 'sort' => $sort + 1]);
+                Project::query()->create([
+                    ...$project,
+                    'logo' => $this->sponsorLogo($project['sponsor'] ?? []),
+                    'project_group_id' => $projectGroup->id,
+                    'sort' => $sort + 1,
+                ]);
             }
         }
+    }
+
+    /**
+     * Copy the bundled logo of a project's sponsor to the public disk and return its path, if there is one.
+     *
+     * @param  array<string, string>  $sponsor
+     */
+    private function sponsorLogo(array $sponsor): ?string
+    {
+        $name = Str::of(implode(' ', $sponsor))->lower()->replace(' ', '')->toString();
+
+        foreach (self::SPONSOR_LOGOS as $file => $keywords) {
+            if (Str::contains($name, $keywords)) {
+                return $this->media("projects/{$file}.png");
+            }
+        }
+
+        return null;
     }
 
     private function seedPublications(): void
@@ -256,6 +300,7 @@ class ContentSeeder extends Seeder
                             'en' => 'We study how people think, feel and behave when they use products, and turn that understanding into better design.',
                         ],
                         'image' => 'site/logo.png',
+                        'background_image' => $this->media('site/hero-background.jpg'),
                         'buttons' => [
                             ['label' => ['ko' => '연구실 소개', 'en' => 'About the lab'], 'url' => '/about', 'style' => 'primary'],
                             ['label' => ['ko' => '연구 과제', 'en' => 'Research projects'], 'url' => '/projects', 'style' => 'secondary'],

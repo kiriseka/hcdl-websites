@@ -49,10 +49,6 @@ return [
         'count' => ':count item|:count items',
     ],
 
-    'projects' => [
-        'about' => 'About this project',
-    ],
-
     'stats' => [
         'publications' => 'Publications',
         'projects' => 'Research projects',
@@ -61,6 +57,7 @@ return [
     ],
 
     'contact' => [
+        'eyebrow' => 'Contact us',
         'address' => 'Address',
         'phone' => 'Phone',
         'email' => 'Email',
@@ -71,6 +68,5 @@ return [
     'footer' => [
         'contact' => 'Contact',
         'explore' => 'Explore',
-        'rights' => 'All rights reserved.',
     ],
 ];

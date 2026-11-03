@@ -13,6 +13,7 @@
             :eyebrow="MenuItem::parentLabelFor($page->url())"
             :subtitle="$page->subtitle"
             :image="media_url($page->banner_image)"
+            accent
         />
     @endif
 

@@ -10,32 +10,49 @@
     --font-sans: 'Pretendard Variable', Pretendard, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo',
         'Noto Sans KR', 'Malgun Gothic', sans-serif;
 
-    /* Brick red sampled from the lab logo, with a warm ink and paper palette around it. */
-    --color-brand-50: #fbf4f4;
-    --color-brand-100: #f6e6e5;
-    --color-brand-200: #edcfcd;
-    --color-brand-300: #dfaba8;
-    --color-brand-400: #cb7e7a;
-    --color-brand-500: #b45a55;
-    --color-brand-600: #a1443f;
-    --color-brand-700: #953735;
-    --color-brand-800: #7a2e2c;
-    --color-brand-900: #642a28;
-    --color-brand-950: #371312;
+    /* Kyung Hee crimson (#A22E32), the accent of the lab's design system. */
+    --color-brand-50: #fcf4f4;
+    --color-brand-100: #f9e6e6;
+    --color-brand-200: #f3cfd0;
+    --color-brand-300: #e8a9ab;
+    --color-brand-400: #d7777a;
+    --color-brand-500: #c24f53;
+    --color-brand-600: #b03a3e;
+    --color-brand-700: #a22e32;
+    --color-brand-800: #85272a;
+    --color-brand-900: #6f2528;
+    --color-brand-950: #3c0f11;
 
-    --color-ink-50: #f7f6f4;
-    --color-ink-100: #eeece8;
-    --color-ink-200: #dcd8d1;
-    --color-ink-300: #c2bcb1;
-    --color-ink-400: #9d968a;
-    --color-ink-500: #7b746a;
-    --color-ink-600: #625c54;
-    --color-ink-700: #4d4842;
-    --color-ink-800: #2f2c29;
-    --color-ink-900: #1f1d1b;
-    --color-ink-950: #141312;
+    /* Cool slate neutrals for text, surfaces and the dark sections. */
+    --color-ink-50: #f8fafc;
+    --color-ink-100: #f1f5f9;
+    --color-ink-200: #e2e8f0;
+    --color-ink-300: #cbd5e1;
+    --color-ink-400: #94a3b8;
+    --color-ink-500: #64748b;
+    --color-ink-600: #475569;
+    --color-ink-700: #334155;
+    --color-ink-800: #1e293b;
+    --color-ink-900: #0f172a;
+    --color-ink-950: #020617;
 
-    --color-paper: #faf9f7;
+    --color-paper: #ffffff;
+
+    --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
+
+    @keyframes pulse-slow {
+        0%,
+        100% {
+            opacity: 0.2;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.4;
+            transform: scale(1.1);
+        }
+    }
 }
 
 @layer base {
@@ -45,7 +62,7 @@
     }
 
     body {
-        @apply bg-paper text-ink-900 antialiased;
+        @apply bg-paper text-ink-900 antialiased selection:bg-brand-700/20 selection:text-brand-700;
         word-break: keep-all;
         overflow-wrap: anywhere;
     }
@@ -64,43 +81,148 @@
         @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
     }
 
+    /* Small crimson label above a heading, e.g. "RESEARCH PROJECTS". */
     .eyebrow {
-        @apply text-xs font-semibold tracking-[0.18em] text-brand-700 uppercase;
+        @apply text-xs font-black tracking-[0.3em] text-brand-700 uppercase sm:text-sm;
     }
 
     .section-title {
-        @apply text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl;
+        @apply text-3xl font-black tracking-tight text-ink-900 sm:text-4xl lg:text-5xl;
+    }
+
+    /* Tiny uppercase caption used for field labels and meta lines. */
+    .micro-label {
+        @apply text-[10px] font-black tracking-widest uppercase;
+    }
+
+    .pill {
+        @apply inline-flex items-center rounded-full border border-brand-700/10 bg-brand-700/5 px-3.5 py-1 text-[11px] font-black tracking-widest text-brand-700 uppercase;
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+        @apply inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-[11px] font-black tracking-[0.2em] uppercase transition-all duration-300;
     }
 
     .btn-primary {
-        @apply bg-brand-700 text-white shadow-sm hover:bg-brand-800;
+        @apply bg-ink-900 text-white shadow-xl shadow-ink-900/10 hover:bg-brand-700 hover:shadow-brand-700/20;
     }
 
     .btn-secondary {
-        @apply bg-white/80 text-ink-900 ring-1 ring-ink-200 hover:bg-white hover:ring-ink-300;
+        @apply bg-white text-ink-900 ring-1 ring-ink-200 hover:text-brand-700 hover:ring-brand-700/30;
+    }
+
+    .btn-light {
+        @apply bg-white text-ink-950 shadow-2xl hover:bg-brand-700 hover:text-white;
     }
 
     .card {
-        @apply rounded-2xl bg-white ring-1 ring-ink-200/70 transition;
+        @apply rounded-[2rem] border border-ink-100 bg-white shadow-sm transition-all duration-500;
+    }
+
+    .card-hover {
+        @apply hover:border-brand-700/10 hover:shadow-2xl hover:shadow-ink-900/5;
+    }
+
+    /* Glass panel for the dark (ink-950) sections. */
+    .panel-dark {
+        @apply border border-white/10 bg-white/5 backdrop-blur-sm;
     }
 
     .rich-text {
-        @apply prose prose-ink max-w-none prose-headings:tracking-tight prose-a:text-brand-700 prose-a:underline-offset-2 prose-strong:text-ink-950 prose-li:my-1;
+        @apply prose prose-ink max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-brand-700 prose-a:underline-offset-2 prose-strong:text-ink-950 prose-li:my-1;
+    }
+
+    .rich-text-invert {
+        @apply prose-invert prose-sm prose-a:text-white prose-strong:text-white prose-li:my-1;
+    }
+
+    /* Publication citations: editors bold or underline the lab's authors to highlight them. */
+    .citation {
+        @apply text-[0.95rem] leading-relaxed font-bold text-ink-500;
+
+        & :is(strong, b, u) {
+            @apply font-black text-brand-700 underline decoration-2 underline-offset-4;
+        }
+
+        & :is(em, i) {
+            @apply text-ink-900;
+        }
+
+        & a {
+            @apply text-brand-700 underline;
+        }
+    }
+
+    /* Fade-up on scroll. Only hidden once JavaScript is running and the visitor allows motion. */
+    @media (prefers-reduced-motion: no-preference) {
+        .js [data-reveal] {
+            opacity: 0;
+            translate: 0 2.5rem;
+            transition:
+                opacity 1.2s var(--ease-reveal),
+                translate 1.2s var(--ease-reveal);
+        }
+
+        .js [data-reveal].is-visible {
+            opacity: 1;
+            translate: 0 0;
+        }
     }
 }
 
 @utility prose-ink {
-    --tw-prose-body: var(--color-ink-700);
-    --tw-prose-headings: var(--color-ink-950);
+    --tw-prose-body: var(--color-ink-600);
+    --tw-prose-headings: var(--color-ink-900);
     --tw-prose-links: var(--color-brand-700);
     --tw-prose-bold: var(--color-ink-950);
-    --tw-prose-bullets: var(--color-brand-400);
+    --tw-prose-bullets: var(--color-brand-700);
     --tw-prose-counters: var(--color-ink-500);
     --tw-prose-quotes: var(--color-ink-800);
     --tw-prose-quote-borders: var(--color-brand-200);
     --tw-prose-hr: var(--color-ink-200);
+    --tw-prose-invert-body: rgb(255 255 255 / 0.8);
+    --tw-prose-invert-headings: var(--color-white);
+    --tw-prose-invert-links: var(--color-white);
+    --tw-prose-invert-bold: var(--color-white);
+    --tw-prose-invert-bullets: var(--color-brand-500);
+    --tw-prose-invert-counters: rgb(255 255 255 / 0.4);
+    --tw-prose-invert-hr: rgb(255 255 255 / 0.1);
+}
+
+/* Faint crimson dot texture. */
+@utility bg-dots {
+    background-image: radial-gradient(circle at 1px 1px, var(--color-brand-700) 0.5px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Faint crimson grid texture. */
+@utility bg-grid {
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--color-brand-700) 5%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--color-brand-700) 5%, transparent) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* White grid texture for the dark sections. */
+@utility bg-grid-invert {
+    background-image:
+        linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+@utility glass {
+    background-color: color-mix(in srgb, white 70%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, white 20%, transparent);
+}
+
+@utility text-gradient {
+    background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, var(--color-brand-700), #e11d48);
+}
+
+@utility highlight {
+    @apply rounded-sm border-b border-brand-700/10 bg-brand-700/5 px-1 font-bold text-brand-700;
 }

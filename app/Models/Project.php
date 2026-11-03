@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['project_group_id', 'number', 'title', 'sponsor', 'period', 'description', 'sort', 'is_visible'])]
+#[Fillable(['project_group_id', 'number', 'title', 'sponsor', 'logo', 'period', 'description', 'sort', 'is_visible'])]
 class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */
