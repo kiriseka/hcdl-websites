@@ -8,12 +8,12 @@
                 <h2 class="mb-14 text-center text-xl font-black tracking-[0.2em] text-white uppercase md:text-2xl">{{ $heading }}</h2>
             @endif
             <dl @class([
-                'grid grid-cols-2 gap-px border border-white/10 bg-white/10',
+                'grid grid-cols-2 gap-px',
                 'lg:grid-cols-3' => $stats->count() === 3,
                 'lg:grid-cols-4' => $stats->count() >= 4,
             ])>
                 @foreach ($stats as $stat)
-                    <div class="flex flex-col-reverse gap-3 bg-ink-950 p-8 transition-colors hover:bg-white/5 sm:p-10">
+                    <div class="flex flex-col-reverse gap-3 bg-ink-950 p-8 ring-1 ring-ink-800 transition-colors hover:bg-white/5 sm:p-10">
                         <dt class="micro-label text-white/40">{{ $stat['label'] }}</dt>
                         <dd class="text-5xl font-black tracking-tight tabular-nums sm:text-6xl">{{ $stat['value'] }}</dd>
                     </div>

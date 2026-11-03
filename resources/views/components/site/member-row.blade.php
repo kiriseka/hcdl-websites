@@ -1,6 +1,6 @@
 @props(['member'])
 
-<article class="group relative flex flex-col bg-ink-950 p-6 transition-colors duration-300 hover:bg-ink-900 sm:p-8">
+<article class="group relative flex flex-col bg-ink-950 p-6 ring-1 ring-ink-800 transition-colors duration-300 hover:bg-ink-900 sm:p-8">
     <div class="flex items-center gap-5">
         <a href="{{ route('members.show', $member) }}" class="block size-20 shrink-0 overflow-hidden rounded-full bg-white/5 ring-1 ring-white/10 sm:size-24">
             <x-site.member-photo :member="$member" class="size-full object-top transition duration-700 group-hover:scale-105" />

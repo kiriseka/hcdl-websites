@@ -1,6 +1,6 @@
 @props(['member'])
 
-<article class="group relative flex flex-col bg-ink-950 transition-colors duration-300 hover:bg-ink-900">
+<article class="group relative flex flex-col bg-ink-950 ring-1 ring-ink-800 transition-colors duration-300 hover:bg-ink-900">
     <div class="aspect-[4/5] overflow-hidden bg-white/5">
         <x-site.member-photo :member="$member" class="size-full opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
     </div>
