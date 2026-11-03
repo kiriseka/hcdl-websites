@@ -1,8 +1,11 @@
 <?php
 
+use App\Enums\NewsType;
 use App\Filament\Pages\ManageSiteSettings;
+use App\Filament\Resources\NewsPosts\Pages\CreateNewsPost;
 use App\Filament\Resources\Pages\Pages\CreatePage;
 use App\Filament\Resources\Pages\Pages\EditPage;
+use App\Models\NewsPost;
 use App\Models\Page;
 use App\Models\SiteSetting;
 use App\Support\Localized;
@@ -79,4 +82,46 @@ it('picks the current locale and falls back to any filled one', function () {
         ->and(Localized::pick(['en' => 'English']))->toBe('English')
         ->and(Localized::pick('plain text'))->toBe('plain text')
         ->and(Localized::pick(null))->toBeNull();
+});
+
+it('treats the empty paragraph of an untouched rich editor as missing and falls back to the other language', function () {
+    expect(Localized::pick(['ko' => '<p></p>', 'en' => '<p>English</p>'], 'ko'))->toBe('<p>English</p>')
+        ->and(Localized::pick(['ko' => '<p>&nbsp;</p>', 'en' => null], 'ko'))->toBeNull()
+        ->and(Localized::pick(['ko' => '<p><img src="/a.png"></p>', 'en' => '<p>English</p>'], 'ko'))->toBe('<p><img src="/a.png"></p>');
+});
+
+it('saves an untouched rich editor as empty so the site shows the written language instead', function () {
+    Livewire::test(CreateNewsPost::class)
+        ->fillForm([
+            'title' => ['ko' => '한국어 소식'],
+            'body' => ['ko' => '<p>한국어 본문</p>', 'en' => '<p></p>'],
+            'type' => NewsType::News->value,
+            'published_at' => now()->subDay()->toDateTimeString(),
+            'slug' => 'korean-only',
+        ])
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    expect(NewsPost::query()->where('slug', 'korean-only')->firstOrFail()->getTranslations('body'))->toBe(['ko' => '<p>한국어 본문</p>']);
+
+    $this->get(route('locale.switch', 'en'));
+    $this->get(route('news.show', 'korean-only'))->assertOk()->assertSee('한국어 본문');
+});
+
+it('shows older posts whose other language was saved as an empty paragraph', function () {
+    NewsPost::factory()->create(['slug' => 'older', 'body' => ['ko' => '<p>예전 본문</p>', 'en' => '<p></p>']]);
+
+    $this->get(route('locale.switch', 'en'));
+    $this->get(route('news.show', 'older'))->assertOk()->assertSee('예전 본문');
+});
+
+it('rejects a required rich text left empty in both languages', function () {
+    Livewire::test(CreatePage::class)
+        ->fillForm([
+            'title' => ['en' => 'Empty text block'],
+            'slug' => 'empty-text-block',
+            'content' => [['type' => 'rich_text', 'data' => ['body' => ['ko' => '<p></p>', 'en' => '<p></p>'], 'width' => 'narrow']]],
+        ])
+        ->call('create')
+        ->assertHasFormErrors();
 });

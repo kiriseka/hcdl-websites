@@ -3,7 +3,7 @@
         <x-site.section-heading :heading="localized($data['heading'] ?? null)" align="center" />
 
         @if ($albums->isNotEmpty())
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" data-reveal>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" data-reveal>
                 @foreach ($albums as $album)
                     <x-site.album-card :album="$album" />
                 @endforeach

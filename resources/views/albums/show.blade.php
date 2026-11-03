@@ -57,22 +57,28 @@
                 <span class="sr-only">{{ __('site.close') }}</span>
                 <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
             </button>
-            <button type="button" x-on:click="previous()" class="absolute left-2 grid size-12 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-700 sm:left-8">
-                <span class="sr-only">{{ __('site.albums.previous') }}</span>
-                <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
-            </button>
+            @if ($photos->count() > 1)
+                <button type="button" x-on:click="previous()" class="absolute left-2 grid size-12 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-700 sm:left-8">
+                    <span class="sr-only">{{ __('site.albums.previous') }}</span>
+                    <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/></svg>
+                </button>
+            @endif
             <img x-bind:src="current" alt="" class="max-h-[70vh] max-w-full rounded-[2rem] border border-white/10 object-contain shadow-2xl md:rounded-[3rem]">
             <div class="text-center text-white">
                 @if ($eventDate)
                     <p class="text-xs font-black tracking-widest text-brand-400 uppercase">{{ $eventDate }}</p>
                 @endif
                 <p class="mt-3 text-2xl font-black md:text-4xl">{{ $album->title }}</p>
-                <p class="micro-label mt-3 text-white/50 tabular-nums" x-text="`${index + 1} / ${photos.length}`"></p>
+                @if ($photos->count() > 1)
+                    <p class="micro-label mt-3 text-white/50 tabular-nums" x-text="`${index + 1} / ${photos.length}`"></p>
+                @endif
             </div>
-            <button type="button" x-on:click="next()" class="absolute right-2 grid size-12 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-700 sm:right-8">
-                <span class="sr-only">{{ __('site.albums.next') }}</span>
-                <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
-            </button>
+            @if ($photos->count() > 1)
+                <button type="button" x-on:click="next()" class="absolute right-2 grid size-12 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-700 sm:right-8">
+                    <span class="sr-only">{{ __('site.albums.next') }}</span>
+                    <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+                </button>
+            @endif
         </div>
     </section>
 </x-layouts.site>

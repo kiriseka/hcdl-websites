@@ -24,7 +24,7 @@
         />
 
         <div @class([
-            'grid gap-6 text-center',
+            'grid grid-cols-1 gap-6 text-center',
             'md:grid-cols-2' => $cardCount === 2,
             'md:grid-cols-3' => $cardCount >= 3,
         ]) data-reveal>

@@ -36,12 +36,13 @@
                         @endif
 
                         @if ($categories->count() > 1)
-                            <nav class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1" aria-label="Categories">
+                            <nav class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1" aria-label="Categories">
                                 @foreach ($categories as $category)
                                     <a
                                         href="#publications-{{ $category->id }}"
                                         class="group flex items-center justify-between gap-4 rounded-2xl border border-ink-200 bg-white p-5 text-ink-500 transition-all duration-300 hover:border-brand-700/30 hover:shadow-lg"
                                         x-bind:class="active === 'publications-{{ $category->id }}' && 'border-ink-900! bg-ink-900! text-white! shadow-xl! shadow-ink-900/20 lg:translate-x-2'"
+                                        x-show="hasResultsIn(document.getElementById('publications-{{ $category->id }}'))"
                                     >
                                         <span class="flex items-center gap-4">
                                             <svg
@@ -70,7 +71,7 @@
 
             <div class="min-w-0 flex-1 space-y-20">
                 @foreach ($categories as $category)
-                    <div id="publications-{{ $category->id }}" data-category>
+                    <div id="publications-{{ $category->id }}" data-category x-show="hasResultsIn($el)">
                         <div class="mb-10 flex items-center gap-6">
                             <span class="grid size-16 shrink-0 place-items-center rounded-[1.5rem] border border-ink-200 bg-white text-brand-700 shadow-sm">
                                 <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
@@ -81,12 +82,12 @@
                             </div>
                         </div>
 
-                        <ol class="grid gap-4">
+                        <ol class="grid grid-cols-1 gap-4">
                             @foreach ($category->publications as $publication)
                                 <li
                                     class="group flex flex-col gap-4 rounded-[2rem] border border-ink-200 bg-white p-6 transition-all duration-500 hover:border-brand-700/10 hover:shadow-2xl hover:shadow-ink-900/5 sm:p-8 md:flex-row md:gap-8"
                                     data-year="{{ $publication->year }}"
-                                    data-search="{{ Str::lower(strip_tags($publication->citation)) }}"
+                                    data-search="{{ Str::lower(html_entity_decode(strip_tags($publication->citation), ENT_QUOTES | ENT_HTML5)) }}"
                                     x-show="matches($el)"
                                 >
                                     <span class="shrink-0 text-[10px] font-black tracking-widest text-ink-300 tabular-nums transition-colors group-hover:text-brand-700 md:w-12">#{{ $category->publications->count() - $loop->index }}</span>

@@ -3,7 +3,7 @@
         <x-site.section-heading :heading="localized($data['heading'] ?? null)" align="center" />
 
         @if ($posts->isNotEmpty())
-            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
                 @foreach ($posts as $post)
                     <x-site.news-card :post="$post" />
                 @endforeach

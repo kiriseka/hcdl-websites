@@ -17,7 +17,7 @@
                 <p class="mb-10 text-lg leading-relaxed font-bold text-ink-500 sm:text-xl">{{ $post->excerpt }}</p>
             @endif
 
-            <x-site.rich :html="$post->body" class="sm:prose-lg" />
+            <x-site.rich :html="localized($post->getTranslations('body'))" class="sm:prose-lg" />
         </div>
     </article>
 
@@ -25,7 +25,7 @@
         <section class="border-t border-ink-100 bg-ink-50 py-24 sm:py-32">
             <div class="container-page">
                 <x-site.section-heading :heading="__('site.news.more_posts')" align="center" />
-                <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($related as $relatedPost)
                         <x-site.news-card :post="$relatedPost" />
                     @endforeach

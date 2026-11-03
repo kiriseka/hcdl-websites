@@ -6,7 +6,7 @@
     <div class="container-page">
         <x-site.section-heading :heading="localized($data['heading'] ?? null)" :intro="localized($data['intro'] ?? null)" align="center" />
 
-        <div class="grid gap-6 sm:grid-cols-2 lg:gap-8 {{ $columns }}" data-reveal>
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8 {{ $columns }}" data-reveal>
             @foreach ($data['items'] ?? [] as $item)
                 <article class="group card card-hover relative flex flex-col overflow-hidden rounded-[2.5rem]">
                     @if ($image = media_url($item['image'] ?? null))

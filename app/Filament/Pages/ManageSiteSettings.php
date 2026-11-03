@@ -61,8 +61,12 @@ class ManageSiteSettings extends Page
                         Bilingual::make('university', fn (string $name) => TextInput::make($name), 'University'),
                         Bilingual::make('department', fn (string $name) => TextInput::make($name), 'Department'),
                         Grid::make(3)->schema([
-                            Fields::image('logo', 'site')->label('Full logo (home page)'),
-                            Fields::image('logo_mark', 'site')->label('Small logo (header)'),
+                            Fields::image('logo', 'site')
+                                ->label('Full logo (header)')
+                                ->helperText('Shown at the top of every page, and when the site is shared without its own image.'),
+                            Fields::image('logo_mark', 'site')
+                                ->label('Small logo (fallback)')
+                                ->helperText('Used in the header only when there is no full logo, and as the tab icon when there is none.'),
                             Fields::image('favicon', 'site')->label('Browser tab icon')->imageEditor(false),
                         ]),
                     ]),

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Forms;
 
+use App\Support\Localized;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
@@ -25,13 +26,20 @@ class Fields
 
     /**
      * A rich text editor whose embedded images go to the public disk.
+     *
+     * An untouched editor holds an empty paragraph; it is saved (and validated) as empty, so the site falls
+     * back to the other language instead of showing a blank section.
      */
     public static function richText(string $name): RichEditor
     {
+        $emptyToNull = fn (mixed $state): mixed => Localized::isBlank($state) ? null : $state;
+
         return RichEditor::make($name)
             ->fileAttachmentsDisk('public')
             ->fileAttachmentsDirectory('editor')
-            ->fileAttachmentsVisibility('public');
+            ->fileAttachmentsVisibility('public')
+            ->mutateDehydratedStateUsing($emptyToNull)
+            ->mutateStateForValidationUsing($emptyToNull);
     }
 
     /**

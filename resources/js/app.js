@@ -95,8 +95,12 @@ Alpine.data('publicationFilter', () => ({
         return (this.year === '' || this.year === year) && (this.query === '' || text.includes(this.query.trim().toLowerCase()));
     },
 
+    hasResultsIn(container) {
+        return [...container.querySelectorAll('[data-search]')].some((element) => this.matches(element));
+    },
+
     hasResults() {
-        return [...this.$root.querySelectorAll('[data-search]')].some((element) => this.matches(element));
+        return this.hasResultsIn(this.$root);
     },
 
     reset() {

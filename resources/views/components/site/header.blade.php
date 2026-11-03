@@ -44,16 +44,18 @@
         <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
             @foreach ($menu as $item)
                 @if ($item->children->isNotEmpty())
+                    {{-- A mouse opens the dropdown by hovering, so its click must not toggle it shut again;
+                         taps and the keyboard toggle it with the click. --}}
                     <div
                         x-data="{ open: false }"
-                        x-on:mouseenter="open = true"
-                        x-on:mouseleave="open = false"
+                        x-on:pointerenter="if ($event.pointerType === 'mouse') open = true"
+                        x-on:pointerleave="if ($event.pointerType === 'mouse') open = false"
                         x-on:focusout="if (! $el.contains($event.relatedTarget)) open = false"
                         class="relative"
                     >
                         <button
                             type="button"
-                            x-on:click="open = ! open"
+                            x-on:click="if ($event.pointerType !== 'mouse') open = ! open"
                             x-bind:aria-expanded="open"
                             @class([
                                 'flex items-center gap-1 px-3.5 py-2 text-sm transition-colors',

@@ -22,7 +22,7 @@
                     @endif
 
                     @if ($detailed)
-                        <div class="grid gap-px md:grid-cols-2 xl:grid-cols-3">
+                        <div class="grid grid-cols-1 gap-px md:grid-cols-2 xl:grid-cols-3">
                             @foreach ($members as $member)
                                 <x-site.member-row :member="$member" />
                             @endforeach

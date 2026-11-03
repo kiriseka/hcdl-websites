@@ -12,7 +12,7 @@
 @endphp
 
 <footer class="mt-auto border-t border-ink-900 bg-ink-950 text-ink-300">
-    <div class="container-page grid gap-12 py-20 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-24">
+    <div class="container-page grid grid-cols-1 gap-12 py-20 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-24">
         <div class="lg:col-span-4">
             <p class="text-2xl font-black tracking-tight text-white">{{ $shortName }}</p>
             <p class="mt-1 text-sm font-bold text-ink-500">{{ $labName }}</p>
