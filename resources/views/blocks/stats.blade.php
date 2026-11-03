@@ -13,9 +13,9 @@
                 'lg:grid-cols-4' => $stats->count() >= 4,
             ])>
                 @foreach ($stats as $stat)
-                    <div class="flex flex-col-reverse gap-3 bg-ink-950 p-6 ring-1 ring-ink-800 transition-colors hover:bg-white/5 sm:p-10">
+                    <div class="flex flex-col-reverse gap-3 bg-ink-950 p-5 ring-1 ring-ink-800 transition-colors hover:bg-white/5 sm:p-10">
                         <dt class="micro-label text-white/40">{{ $stat['label'] }}</dt>
-                        <dd class="text-[clamp(1.75rem,10vw,2.25rem)] font-black tracking-tight tabular-nums [overflow-wrap:normal] sm:text-5xl lg:text-[clamp(2.5rem,4.2vw,3.75rem)]">{{ $stat['value'] }}</dd>
+                        <dd class="text-[clamp(1.5rem,8.5vw,2.25rem)] font-black tracking-tight tabular-nums [overflow-wrap:normal] sm:text-5xl lg:text-[clamp(2.5rem,4.2vw,3.75rem)]">{{ $stat['value'] }}</dd>
                     </div>
                 @endforeach
             </dl>
