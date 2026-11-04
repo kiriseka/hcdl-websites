@@ -100,3 +100,21 @@ it('shows the brief explanation of a project', function () {
 
     $this->get('/projects')->assertOk()->assertSee('사용자 조사와 사용성 평가를 수행했습니다.');
 });
+
+it('shows the sponsor logo next to a research project', function () {
+    $logoUrl = Storage::disk('public')->url('projects/lg-electronics.png');
+
+    expect(Project::query()->where('sponsor->ko', 'LG전자')->first()->logo)->toBe('projects/lg-electronics.png');
+    Storage::disk('public')->assertExists('projects/lg-electronics.png');
+
+    $this->get('/projects')->assertOk()->assertSee($logoUrl);
+});
+
+it('only matches sponsor logos to the right sponsor', function () {
+    expect(Project::query()->where('sponsor->en', 'LG Chemicals, Seoul, Korea')->first()->logo)->toBeNull()
+        ->and(Project::query()->where('sponsor->en', 'National Research Foundation of Korea')->first()->logo)->toBe('projects/nrf.png');
+});
+
+it('shows the hero background photo on the home page', function () {
+    $this->get('/')->assertOk()->assertSee(Storage::disk('public')->url('site/hero-background.jpg'));
+});

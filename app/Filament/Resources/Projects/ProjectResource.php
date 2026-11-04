@@ -21,6 +21,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -53,6 +54,10 @@ class ProjectResource extends Resource
                 ]),
                 Bilingual::make('title', fn (string $name) => Textarea::make($name)->rows(2), required: true),
                 Bilingual::make('sponsor', fn (string $name) => TextInput::make($name), 'Sponsor / client'),
+                Fields::image('logo', 'projects')
+                    ->label('Sponsor logo (optional)')
+                    ->helperText('Shown beside the project on the website. A transparent PNG works best.')
+                    ->imageEditor(false),
                 TextInput::make('period')->label('Years')->placeholder('2019-2023'),
                 Bilingual::make('description', fn (string $name) => Textarea::make($name)
                     ->rows(4)
@@ -67,6 +72,7 @@ class ProjectResource extends Resource
     {
         return $table
             ->columns([
+                ImageColumn::make('logo')->disk('public')->label('')->toggleable(),
                 TextColumn::make('number')->label('#')->placeholder('—'),
                 TextColumn::make('title')
                     ->searchable(query: Bilingual::search(['title', 'sponsor']))

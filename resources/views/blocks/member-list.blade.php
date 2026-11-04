@@ -3,36 +3,41 @@
     $showGroupHeadings = ($data['group_headings'] ?? true) && $groups->count() > 0;
 @endphp
 
-<section class="py-12 sm:py-16">
+<section class="relative isolate overflow-hidden bg-ink-950 py-24 sm:py-32">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-grid-invert" aria-hidden="true"></div>
+    <div class="absolute top-1/2 left-1/2 -z-10 h-full w-full -translate-x-1/2 -translate-y-1/2 bg-gradient-to-br from-brand-700/15 via-transparent to-transparent blur-[160px]" aria-hidden="true"></div>
+
     <div class="container-page">
-        <x-site.section-heading :heading="localized($data['heading'] ?? null)" />
+        <x-site.section-heading :heading="localized($data['heading'] ?? null)" align="center" dark />
 
-        @forelse ($groups as $members)
-            <div @class(['mt-14 first:mt-0'])>
-                @if ($showGroupHeadings && $members->first()->group)
-                    <div class="mb-6 flex items-center gap-4">
-                        <h3 class="text-lg font-bold tracking-tight text-ink-950 sm:text-xl">{{ $members->first()->group->name }}</h3>
-                        <span class="h-px flex-1 bg-ink-200" aria-hidden="true"></span>
-                        <span class="text-sm text-ink-400 tabular-nums">{{ $members->count() }}</span>
-                    </div>
-                @endif
+        <div class="space-y-20">
+            @forelse ($groups as $members)
+                <div data-reveal>
+                    @if ($showGroupHeadings && $members->first()->group)
+                        <div class="mb-8 flex items-center gap-5">
+                            <h3 class="text-sm font-black tracking-[0.3em] text-white uppercase sm:text-base">{{ $members->first()->group->name }}</h3>
+                            <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
+                            <span class="micro-label text-white/40 tabular-nums">{{ $members->count() }}</span>
+                        </div>
+                    @endif
 
-                @if ($detailed)
-                    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                        @foreach ($members as $member)
-                            <x-site.member-row :member="$member" />
-                        @endforeach
-                    </div>
-                @else
-                    <div class="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-                        @foreach ($members as $member)
-                            <x-site.member-card :member="$member" />
-                        @endforeach
-                    </div>
-                @endif
-            </div>
-        @empty
-            <p class="text-ink-500">{{ __('site.members.empty') }}</p>
-        @endforelse
+                    @if ($detailed)
+                        <div class="grid grid-cols-1 gap-px md:grid-cols-2 xl:grid-cols-3">
+                            @foreach ($members as $member)
+                                <x-site.member-row :member="$member" />
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="grid grid-cols-2 gap-px md:grid-cols-3 xl:grid-cols-4">
+                            @foreach ($members as $member)
+                                <x-site.member-card :member="$member" />
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @empty
+                <p class="text-center font-medium text-white/50">{{ __('site.members.empty') }}</p>
+            @endforelse
+        </div>
     </div>
 </section>

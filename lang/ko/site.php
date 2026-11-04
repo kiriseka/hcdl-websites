@@ -49,10 +49,6 @@ return [
         'count' => ':count편',
     ],
 
-    'projects' => [
-        'about' => '과제 소개',
-    ],
-
     'stats' => [
         'publications' => '논문 및 발표',
         'projects' => '연구 과제',
@@ -61,6 +57,7 @@ return [
     ],
 
     'contact' => [
+        'eyebrow' => '연락처',
         'address' => '주소',
         'phone' => '전화',
         'email' => '이메일',
@@ -71,6 +68,5 @@ return [
     'footer' => [
         'contact' => '연락처',
         'explore' => '바로가기',
-        'rights' => 'All rights reserved.',
     ],
 ];

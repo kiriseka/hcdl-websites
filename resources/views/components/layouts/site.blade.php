@@ -30,12 +30,13 @@
     @if ($shareImage)
         <meta property="og:image" content="{{ $shareImage }}">
     @endif
-    <meta name="theme-color" content="#953735">
+    <meta name="theme-color" content="#a22e32">
     @if ($favicon)
         <link rel="icon" href="{{ $favicon }}">
     @else
         <link rel="icon" href="{{ asset('favicon.ico') }}">
     @endif
+    <script>document.documentElement.classList.add('js')</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen flex-col">

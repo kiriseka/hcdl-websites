@@ -42,6 +42,7 @@ use App\Models\ResearchArea;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder as Roles;
 use Filament\Actions\DeleteAction;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
@@ -91,6 +92,24 @@ it('creates, edits and deletes a record through every resource', function (strin
         'name' => 'ZZ Test', 'email' => 'zz-test@example.com', 'password' => 'a-long-password',
     ]],
 ]);
+
+it('stores an uploaded sponsor logo with a project and lists it', function () {
+    Livewire::test(CreateProject::class)
+        ->fillForm([
+            'project_group_id' => ProjectGroup::factory()->create()->id,
+            'title' => ['en' => 'ZZ Test'],
+            'logo' => UploadedFile::fake()->image('sponsor.png', 200, 80),
+        ])
+        ->call('create')
+        ->assertHasNoFormErrors();
+
+    $logo = Project::query()->latest('id')->firstOrFail()->logo;
+
+    expect($logo)->toStartWith('projects/');
+    Storage::disk('public')->assertExists($logo);
+
+    $this->get(adminUrl('/projects'))->assertOk()->assertSee(Storage::disk('public')->url($logo));
+});
 
 it('requires repeater headings in at least one language', function () {
     $section = fn (array $heading): array => ['heading' => $heading, 'body' => ['en' => '<p>Text</p>']];
