@@ -135,3 +135,26 @@ it('falls back to the full citation when a publication has no separate title', f
 
     $this->get('/journal-papers')->assertOk()->assertSee('ZZ Legacy citation (1999). Old paper.');
 });
+
+it('puts the marked hero phrase in a crimson box and keeps the heading for screen readers', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<mark class="highlight-solid">더 나은 경험</mark>', false)
+        ->assertSee('<h1 class="sr-only">인간중심설계연구실</h1>', false);
+});
+
+it('highlights marked phrases in research areas and rich text', function () {
+    $this->get('/about')
+        ->assertOk()
+        ->assertSee('<mark class="highlight">사용성 평가 방법론</mark>', false)
+        ->assertSee('<mark class="highlight">인지적 특성, 감성적 특성, 행태적 특성</mark>', false)
+        ->assertDontSee(['==사용성', '==인지적', '정량화=='], false);
+
+    Page::factory()->create([
+        'slug' => 'zz-highlight',
+        'is_published' => true,
+        'content' => [['type' => 'rich_text', 'data' => ['body' => ['ko' => '<p>Text with ==ZZ marked== words.</p>']]]],
+    ]);
+
+    $this->get('/zz-highlight')->assertOk()->assertSee('Text with <mark class="highlight">ZZ marked</mark> words.', false);
+});

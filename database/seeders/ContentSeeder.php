@@ -138,7 +138,7 @@ class ContentSeeder extends Seeder
                 'title' => ['ko' => '사용자 인터페이스 설계 및 평가', 'en' => 'User Interface Design & Evaluation'],
                 'description' => [
                     'ko' => $uiDesign,
-                    'en' => 'A user interface (UI) is where people and devices meet: it shows the state of a device and gives people the tools to control it. We evaluate the cognitive and information-processing problems people run into when perceiving and using a UI, and develop methods to fix them so products become easier and more useful. Our work focuses on haptic interfaces, GUI usability, multi-modal interfaces and usability evaluation methodology.',
+                    'en' => 'A user interface (UI) is where people and devices meet: it shows the state of a device and gives people the tools to control it. We evaluate the cognitive and information-processing problems people run into when perceiving and using a UI, and develop methods to fix them so products become ==easier and more useful==. Our work focuses on haptic interfaces, GUI usability, multi-modal interfaces and ==usability evaluation methodology==.',
                 ],
                 'image' => 'research/ui-design.png',
             ],
@@ -146,7 +146,7 @@ class ContentSeeder extends Seeder
                 'title' => ['ko' => '감성공학', 'en' => 'Affective Engineering'],
                 'description' => [
                     'ko' => $affective,
-                    'en' => 'Affective engineering analyses, in engineering terms, the feelings people have while using a product, and applies them to design. We measure and quantify affective responses, identify how they relate to a product\'s design attributes, and use those relationships in product design.',
+                    'en' => 'Affective engineering analyses, in engineering terms, the feelings people have while using a product, and applies them to design. We ==measure and quantify affective responses==, identify how they relate to a product\'s design attributes, and use those relationships in product design.',
                 ],
                 'image' => 'research/affective-engineering.png',
             ],
@@ -154,7 +154,7 @@ class ContentSeeder extends Seeder
                 'title' => ['ko' => '사용자 관찰 및 모델링', 'en' => 'User Observation & Modeling'],
                 'description' => [
                     'ko' => $modeling,
-                    'en' => 'We observe users with a range of observation and interview techniques and analyse their cognitive and behavioural characteristics. In particular, we analyse observation results and large-scale surveys to uncover their underlying structure, and use in-depth interviews to understand users\' expectations and motivations.',
+                    'en' => 'We observe users with a range of observation and interview techniques and analyse their cognitive and behavioural characteristics. In particular, we analyse observation results and large-scale surveys to uncover their underlying structure, and use in-depth interviews to understand ==users\' expectations and motivations==.',
                 ],
                 'image' => 'research/user-modeling.png',
             ],
@@ -302,8 +302,8 @@ class ContentSeeder extends Seeder
                         'eyebrow' => ['ko' => '경희대학교 산업경영공학과', 'en' => 'Kyung Hee University · Industrial & Management Systems Engineering'],
                         'heading' => ['ko' => '인간중심설계연구실', 'en' => 'Human-Centered Design Lab'],
                         'text' => [
-                            'ko' => '사람의 인지·감성·행태를 이해하고, 이를 바탕으로 더 쓰기 좋은 제품과 서비스를 설계합니다.',
-                            'en' => 'We study how people think, feel and behave when they use products, and turn that understanding into better design.',
+                            'ko' => "인간과 기술 사이의 경계를 탐구하며,\n인지과학과 공학을 통해 ==더 나은 경험==을 창조합니다.",
+                            'en' => "We explore the boundary between people and technology,\ncreating ==better experiences== through cognitive science and engineering.",
                         ],
                         'image' => 'site/logo.png',
                         'background_image' => $this->media('site/hero-background.jpg'),
@@ -331,7 +331,7 @@ class ContentSeeder extends Seeder
                         'heading' => ['en' => 'HCDL'],
                         'body' => [
                             'ko' => '<p>'.e($intro).'</p>',
-                            'en' => '<p>Our lab studies the cognitive, affective and behavioural characteristics people show while using products. Building on that understanding, we look for ways to improve the overall quality of use of a product and, in turn, how people perceive and feel about it.</p>',
+                            'en' => '<p>Our lab studies the ==cognitive, affective and behavioural characteristics== people show while using products. Building on that understanding, we look for ways to improve the overall quality of use of a product and, in turn, how people perceive and feel about it.</p>',
                         ],
                         'image' => $this->media('research/overview.png'),
                         'image_alt' => ['ko' => '연구 분야 개요', 'en' => 'Overview of the research areas'],
