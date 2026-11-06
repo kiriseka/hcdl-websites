@@ -17,6 +17,7 @@ use App\Models\Publication;
 use App\Models\PublicationCategory;
 use App\Models\ResearchArea;
 use App\Models\SiteSetting;
+use App\Support\Citation;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
@@ -237,7 +238,12 @@ class ContentSeeder extends Seeder
             $this->publicationCategoryIds[$category['name']['en']] = $record->id;
 
             foreach ($category['items'] as $sort => $publication) {
-                Publication::query()->create([...$publication, 'publication_category_id' => $record->id, 'sort' => $sort + 1]);
+                Publication::query()->create([
+                    ...$publication,
+                    ...Citation::parse($publication['citation']) ?? [],
+                    'publication_category_id' => $record->id,
+                    'sort' => $sort + 1,
+                ]);
             }
         }
     }

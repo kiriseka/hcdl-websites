@@ -84,7 +84,8 @@ it('creates, edits and deletes a record through every resource', function (strin
     ]],
     'project period' => [CreateProjectGroup::class, EditProjectGroup::class, ProjectGroup::class, fn () => ['title' => ['en' => 'ZZ Test']]],
     'publication' => [CreatePublication::class, EditPublication::class, Publication::class, fn () => [
-        'publication_category_id' => PublicationCategory::factory()->create()->id, 'citation' => '<p>ZZ Test (2026). <em>Title</em>.</p>',
+        'publication_category_id' => PublicationCategory::factory()->create()->id,
+        'title' => 'ZZ Test paper', 'authors' => 'Test, A., & Bahn, S.', 'venue' => 'ZZ Journal', 'volume' => '1(2)', 'pages' => '3-4',
     ]],
     'publication category' => [CreatePublicationCategory::class, EditPublicationCategory::class, PublicationCategory::class, fn () => ['name' => ['en' => 'ZZ Test']]],
     'album' => [CreateAlbum::class, EditAlbum::class, Album::class, fn () => ['title' => ['en' => 'ZZ Test album']]],

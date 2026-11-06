@@ -45,6 +45,8 @@ return [
         'no_results' => '검색 결과가 없습니다.',
         'reset' => '필터 초기화',
         'pdf' => 'PDF',
+        'volume' => 'Vol. :volume',
+        'pages' => 'pp. :pages',
         'link' => '링크',
         'count' => ':count편',
     ],

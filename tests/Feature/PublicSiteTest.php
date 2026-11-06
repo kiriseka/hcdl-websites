@@ -6,6 +6,7 @@ use App\Models\MemberGroup;
 use App\Models\NewsPost;
 use App\Models\Page;
 use App\Models\Project;
+use App\Models\Publication;
 use Database\Seeders\ContentSeeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -117,4 +118,20 @@ it('only matches sponsor logos to the right sponsor', function () {
 
 it('shows the hero background photo on the home page', function () {
     $this->get('/')->assertOk()->assertSee(Storage::disk('public')->url('site/hero-background.jpg'));
+});
+
+it('splits every seeded publication into title, authors and venue', function () {
+    expect(Publication::query()->whereNull('title')->orWhereNull('venue')->orWhereNull('authors')->count())->toBe(0);
+
+    $this->get('/journal-papers')
+        ->assertOk()
+        ->assertSee('Real-time motion sickness measurement: Feasibility and application of the real-time motion sickness scale (RMS)')
+        ->assertSee('Applied Ergonomics')
+        ->assertSee('Vol. 128');
+});
+
+it('falls back to the full citation when a publication has no separate title', function () {
+    Publication::query()->first()->update(['title' => null, 'citation' => '<p>ZZ Legacy citation (1999). Old paper.</p>']);
+
+    $this->get('/journal-papers')->assertOk()->assertSee('ZZ Legacy citation (1999). Old paper.');
 });
