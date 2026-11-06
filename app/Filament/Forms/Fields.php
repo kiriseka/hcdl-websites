@@ -38,6 +38,7 @@ class Fields
             ->fileAttachmentsDisk('public')
             ->fileAttachmentsDirectory('editor')
             ->fileAttachmentsVisibility('public')
+            ->helperText('Wrap words in ==double equals== to highlight them.')
             ->mutateDehydratedStateUsing($emptyToNull)
             ->mutateStateForValidationUsing($emptyToNull);
     }

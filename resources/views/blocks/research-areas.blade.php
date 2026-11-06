@@ -27,7 +27,7 @@
                         <div class="mt-4 mb-10 h-0.5 w-12 bg-brand-700" aria-hidden="true"></div>
                         <h3 class="text-2xl leading-tight font-black text-ink-900 md:text-3xl">{{ $area->title }}</h3>
                         @if ($area->description)
-                            <p class="mt-8 text-lg leading-relaxed font-medium whitespace-pre-line text-ink-500 md:text-xl">{{ $area->description }}</p>
+                            <p class="mt-8 text-lg leading-relaxed font-medium whitespace-pre-line text-ink-500 md:text-xl">{{ \App\Support\Highlight::text($area->description) }}</p>
                         @endif
                     </div>
 

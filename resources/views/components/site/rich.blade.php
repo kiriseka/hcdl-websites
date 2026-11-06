@@ -1,5 +1,5 @@
 @props(['html'])
 
 @if (filled($html))
-    <div {{ $attributes->class('rich-text') }}>{!! str($html)->sanitizeHtml() !!}</div>
+    <div {{ $attributes->class('rich-text') }}>{!! str(\App\Support\Highlight::html($html))->sanitizeHtml() !!}</div>
 @endif

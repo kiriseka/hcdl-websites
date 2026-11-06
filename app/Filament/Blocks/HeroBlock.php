@@ -33,7 +33,9 @@ class HeroBlock extends PageBlock
         return [
             Bilingual::make('eyebrow', fn (string $name) => TextInput::make($name), 'Small text above the heading'),
             Bilingual::make('heading', fn (string $name) => TextInput::make($name), required: true),
-            Bilingual::make('text', fn (string $name) => Textarea::make($name)->rows(3)),
+            Bilingual::make('text', fn (string $name) => Textarea::make($name)
+                ->rows(3)
+                ->helperText('Wrap words in ==double equals== to put them in a crimson box, e.g. 인지과학과 공학을 통해 ==더 나은 경험==을 창조합니다. Line breaks are kept.')),
             Grid::make(2)->schema([
                 Fields::image('image', 'blocks')->label('Image (e.g. logo)'),
                 Fields::image('background_image', 'blocks')->label('Background image'),

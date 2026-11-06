@@ -136,6 +136,19 @@
         @apply prose-invert prose-sm prose-a:text-white prose-strong:text-white prose-li:my-1;
     }
 
+    /* Phrases editors wrap in ==double equals== (see App\Support\Highlight). */
+    .highlight {
+        @apply rounded-sm border-b border-brand-700/10 bg-brand-700/5 px-1 font-bold text-brand-700 [box-decoration-break:clone];
+    }
+
+    .highlight-solid {
+        @apply bg-brand-700 px-2 text-white [box-decoration-break:clone];
+    }
+
+    .rich-text-invert .highlight {
+        @apply border-brand-400/30 bg-brand-500/20 text-brand-200;
+    }
+
     /* Publication citations: editors bold or underline the lab's authors to highlight them. */
     .citation {
         @apply text-[0.95rem] leading-relaxed font-bold text-ink-500;
@@ -221,8 +234,4 @@
     background-clip: text;
     color: transparent;
     background-image: linear-gradient(to right, var(--color-brand-700), #e11d48);
-}
-
-@utility highlight {
-    @apply rounded-sm border-b border-brand-700/10 bg-brand-700/5 px-1 font-bold text-brand-700;
 }

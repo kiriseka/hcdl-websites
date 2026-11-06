@@ -1,4 +1,6 @@
 @php
+    use App\Support\Highlight;
+
     $background = media_url($data['background_image'] ?? null);
     $image = media_url($data['image'] ?? null);
 @endphp
@@ -24,19 +26,23 @@
             <img
                 src="{{ $image }}"
                 alt=""
-                @class(['mx-auto h-24 w-auto max-w-full object-contain sm:h-36 md:h-48', 'mt-10' => $eyebrow])
+                @class(['mx-auto h-28 w-auto max-w-full object-contain md:h-52', 'mt-10' => $eyebrow])
             >
         @endif
 
+        {{-- With a logo the heading is read by screen readers and search engines only, as the logo already shows it. --}}
         <h1 @class([
-            'mx-auto max-w-4xl font-black tracking-tight text-balance text-ink-900',
-            'mt-12 text-3xl leading-tight sm:text-4xl' => $image,
-            'text-5xl leading-[1.05] sm:text-6xl lg:text-7xl' => ! $image,
+            'sr-only' => $image,
+            'mx-auto max-w-4xl text-5xl leading-[1.05] font-black tracking-tight text-balance text-ink-900 sm:text-6xl lg:text-7xl' => ! $image,
             'mt-8' => ! $image && $eyebrow,
         ])>{{ localized($data['heading'] ?? null) }}</h1>
 
         @if ($text = localized($data['text'] ?? null))
-            <p class="mx-auto mt-6 max-w-3xl text-lg leading-snug font-bold text-pretty text-ink-500 sm:text-xl md:text-2xl">{{ $text }}</p>
+            <p @class([
+                'mx-auto max-w-4xl text-2xl leading-snug font-black tracking-tight whitespace-pre-line text-ink-900 md:text-3xl',
+                'mt-16' => $image,
+                'mt-8' => ! $image,
+            ])>{{ Highlight::text($text, 'highlight-solid') }}</p>
         @endif
 
         @if (filled($data['buttons'] ?? null))

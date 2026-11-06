@@ -36,7 +36,9 @@ class ResearchAreaResource extends Resource
         return $schema
             ->components([
                 Bilingual::make('title', fn (string $name) => TextInput::make($name)->maxLength(120), required: true),
-                Bilingual::make('description', fn (string $name) => Textarea::make($name)->rows(6)),
+                Bilingual::make('description', fn (string $name) => Textarea::make($name)
+                    ->rows(6)
+                    ->helperText('Wrap words in ==double equals== to highlight them.')),
                 Fields::image('image', 'research')->label('Illustration (optional)'),
             ])
             ->columns(1);
