@@ -1,6 +1,7 @@
 <?php
 
-// Imported from the lab's former Wix site (kyungheehcdl.wixsite.com/hcdlab).
+// Imported from the lab's former Wix site (kyungheehcdl.wixsite.com/hcdlab): the professor from /member,
+// current members from /professor and alumni from /al. Students and alumni last synced on 6 Nov 2026.
 // Names without a Korean spelling on the old site are English only; the site falls back automatically.
 
 $education = ['ko' => '학력', 'en' => 'Education'];
@@ -28,6 +29,7 @@ return [
     'groups' => [
         'director' => ['ko' => '지도교수', 'en' => 'Director'],
         'phd' => ['ko' => '박사과정', 'en' => 'Ph.D. Students'],
+        'integrated' => ['ko' => '석박사 통합과정', 'en' => 'Integrated M.S.-Ph.D. Students'],
         'post-ms' => ['ko' => '석사 후 연구원', 'en' => 'Post-M.S. Researchers'],
         'ms' => ['ko' => '석사과정', 'en' => 'M.S. Students'],
         'undergraduate' => ['ko' => '학부 연구생', 'en' => 'Undergraduate Students'],
@@ -54,22 +56,22 @@ return [
             'sections' => 'director',
         ],
         [
-            'slug' => 'frensen-salim',
+            'slug' => 'maulana-hamdani',
             'status' => 'current',
             'group' => 'phd',
+            'name' => ['en' => 'Maulana Hamdani'],
+            'photo' => 'members/maulana-hamdani.jpg',
+            'email' => 'maulana.hamdani@khu.ac.kr',
+            'interests' => ['en' => 'HCI, UI/UX, Ergonomics'],
+        ],
+        [
+            'slug' => 'frensen-salim',
+            'status' => 'current',
+            'group' => 'integrated',
             'name' => ['en' => 'Frensen Salim'],
             'photo' => 'members/frensen-salim.jpg',
             'email' => 'frensen.salim@khu.ac.kr',
             'interests' => ['en' => 'HCI, UI/UX, Psychology'],
-        ],
-        [
-            'slug' => 'ha-jiwoong',
-            'status' => 'current',
-            'group' => 'post-ms',
-            'name' => ['en' => 'Ha Jiwoong'],
-            'photo' => 'members/ha-jiwoong.jpg',
-            'email' => 'woong0513@naver.com',
-            'interests' => ['en' => 'Ergonomics, Safety Engineering'],
         ],
         [
             'slug' => 'yoon-soyoon',
@@ -81,13 +83,13 @@ return [
             'interests' => ['en' => 'Ergonomics, UI/UX, HCI'],
         ],
         [
-            'slug' => 'lee-sinhyoung',
+            'slug' => 'kang-donghee',
             'status' => 'current',
             'group' => 'undergraduate',
-            'name' => ['en' => 'Lee Sinhyoung'],
-            'photo' => 'members/lee-sinhyoung.jpg',
-            'email' => 'dltls5303@khu.ac.kr',
-            'interests' => ['en' => 'Ergonomics, Ergonomic product design and development'],
+            'name' => ['en' => 'Kang Donghee'],
+            'photo' => 'members/kang-donghee.jpg',
+            'email' => 'wishope18@khu.ac.kr',
+            'interests' => ['en' => 'Ergonomics'],
         ],
         [
             'slug' => 'hong-kijun',
@@ -96,7 +98,7 @@ return [
             'name' => ['en' => 'Hong Kijun'],
             'photo' => 'members/hong-kijun.jpg',
             'email' => 'hkj37505816@gmail.com',
-            'interests' => ['en' => 'Ergonomics, HCI'],
+            'interests' => ['en' => 'Human Factors and Ergonomics, Human–AI Interaction, User Experience Research'],
         ],
         [
             'slug' => 'yang-nabeen',
@@ -108,6 +110,8 @@ return [
             'interests' => ['en' => 'Ergonomics'],
         ],
 
+        $alumnus('ha-jiwoong', 'Ha Jiwoong', 'Ergonomics, Safety Engineering', 2021, [$khuMs(2021), $khuBs(2020)],
+            'A Study on the Perceived Security and Convenience According to the Authentication Method of Mobile Banking Applications'),
         $alumnus('kim-jeongyeon', 'Kim Jeongyeon', 'HCI, Usability', 2019, [$khuMs(2019), $mjuBs(2017)],
             'Classification of Gait Patterns and Derivation of Gender Prediction Factors of Koreans'),
         $alumnus('kim-jihee', 'Kim Jihee', 'Usability Evaluation, Product Design', 2020, [$khuMs(2020), $khuBs(2018)],
