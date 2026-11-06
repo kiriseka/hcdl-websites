@@ -38,13 +38,15 @@
                         @if ($categories->count() > 1)
                             <nav class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1" aria-label="Categories">
                                 @foreach ($categories as $category)
-                                    <a
-                                        href="#publications-{{ $category->id }}"
-                                        class="group flex items-center justify-between gap-4 rounded-2xl border border-ink-200 bg-white p-5 text-ink-500 transition-all duration-300 hover:border-brand-700/30 hover:shadow-lg"
+                                    <button
+                                        type="button"
+                                        x-on:click="select('publications-{{ $category->id }}')"
+                                        x-bind:aria-pressed="(active === 'publications-{{ $category->id }}').toString()"
+                                        class="group flex w-full items-center justify-between gap-4 rounded-2xl border border-ink-200 bg-white p-5 text-left text-ink-500 transition-all duration-300 hover:border-brand-700/30 hover:shadow-lg"
                                         x-bind:class="active === 'publications-{{ $category->id }}' && 'border-ink-900! bg-ink-900! text-white! shadow-xl! shadow-ink-900/20 lg:translate-x-2'"
                                         x-show="hasResultsIn(document.getElementById('publications-{{ $category->id }}'))"
                                     >
-                                        <span class="flex items-center gap-4">
+                                        <span class="flex min-w-0 items-center gap-4">
                                             <svg
                                                 class="size-5 shrink-0 text-ink-300 transition-colors group-hover:text-brand-700"
                                                 x-bind:class="active === 'publications-{{ $category->id }}' && 'text-brand-500!'"
@@ -53,10 +55,10 @@
                                             <span class="text-[11px] leading-tight font-black tracking-widest uppercase">{{ $category->name }}</span>
                                         </span>
                                         <span
-                                            class="rounded-lg bg-ink-50 px-2 py-1 text-[10px] font-black text-ink-400 tabular-nums"
+                                            class="shrink-0 rounded-lg bg-ink-50 px-2 py-1 text-[10px] font-black text-ink-400 tabular-nums"
                                             x-bind:class="active === 'publications-{{ $category->id }}' && 'bg-white/10! text-white!'"
                                         >{{ $category->publications->count() }}</span>
-                                    </a>
+                                    </button>
                                 @endforeach
                             </nav>
                         @endif
@@ -69,11 +71,16 @@
                 </aside>
             @endif
 
-            <div class="min-w-0 flex-1 space-y-20">
+            <div class="min-w-0 flex-1 scroll-mt-28 space-y-20" x-ref="list">
                 @foreach ($categories as $category)
-                    <div id="publications-{{ $category->id }}" data-category x-show="hasResultsIn($el)">
+                    <div
+                        id="publications-{{ $category->id }}"
+                        data-category
+                        x-show="isFiltering() ? hasResultsIn($el) : active === $el.id"
+                        @unless ($loop->first) x-cloak @endunless
+                    >
                         <div class="mb-10 flex items-center gap-6">
-                            <span class="grid size-16 shrink-0 place-items-center rounded-[1.5rem] border border-ink-200 bg-white text-brand-700 shadow-sm">
+                            <span class="grid size-16 shrink-0 place-items-center rounded-[2rem] border border-ink-200 bg-white text-brand-700 shadow-sm">
                                 <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
                             </span>
                             <div>
@@ -85,17 +92,45 @@
                         <ol class="grid grid-cols-1 gap-4">
                             @foreach ($category->publications as $publication)
                                 <li
-                                    class="group flex flex-col gap-4 rounded-[2rem] border border-ink-200 bg-white p-6 transition-all duration-500 hover:border-brand-700/10 hover:shadow-2xl hover:shadow-ink-900/5 sm:p-8 md:flex-row md:gap-8"
+                                    class="group flex flex-col gap-4 rounded-[2rem] border border-ink-200 bg-white p-6 transition-all duration-500 hover:border-brand-700/10 hover:shadow-2xl hover:shadow-ink-900/5 sm:p-8 md:flex-row md:gap-8 md:rounded-[3rem] md:p-10"
                                     data-year="{{ $publication->year }}"
-                                    data-search="{{ Str::lower(html_entity_decode(strip_tags($publication->citation), ENT_QUOTES | ENT_HTML5)) }}"
+                                    data-search="{{ $publication->searchText() }}"
                                     x-show="matches($el)"
                                 >
-                                    <span class="shrink-0 text-[10px] font-black tracking-widest text-ink-300 tabular-nums transition-colors group-hover:text-brand-700 md:w-12">#{{ $category->publications->count() - $loop->index }}</span>
-                                    <div class="min-w-0 flex-1 space-y-4">
-                                        @if ($publication->year)
-                                            <span class="inline-block rounded-xl border border-ink-100 bg-ink-50 px-3 py-1.5 text-[10px] font-black text-ink-400 tabular-nums">{{ $publication->year }}</span>
+                                    <div class="shrink-0 md:w-16">
+                                        <span class="text-[10px] font-black tracking-widest text-ink-200 uppercase tabular-nums transition-colors group-hover:text-brand-700">#{{ $category->publications->count() - $loop->index }}</span>
+                                    </div>
+
+                                    <div class="min-w-0 flex-1 space-y-4 md:space-y-6">
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            @if ($publication->hasDetails() && $publication->venue)
+                                                <span class="rounded-xl border border-brand-700/10 bg-brand-700/5 px-4 py-1.5 text-[10px] font-black text-brand-700">{{ $publication->venue }}</span>
+                                            @endif
+                                            @if ($publication->year)
+                                                <span class="rounded-xl border border-ink-100 bg-ink-50 px-3 py-1.5 text-[10px] font-black text-ink-400 tabular-nums">{{ $publication->year }}</span>
+                                            @endif
+                                            @if ($publication->hasDetails() && ($publication->volume || $publication->pages))
+                                                <span class="text-[10px] font-bold text-ink-300 uppercase tabular-nums">
+                                                    {{ collect([
+                                                        $publication->volume ? __('site.publications.volume', ['volume' => $publication->volume]) : null,
+                                                        $publication->pages ? __('site.publications.pages', ['pages' => $publication->pages]) : null,
+                                                    ])->filter()->implode(' / ') }}
+                                                </span>
+                                            @endif
+                                            @if ($publication->hasDetails() && $publication->location)
+                                                <span class="text-[10px] font-bold text-ink-300 italic">{{ $publication->location }}</span>
+                                            @endif
+                                        </div>
+
+                                        @if ($publication->hasDetails())
+                                            <h4 class="text-lg leading-tight font-black text-ink-900 transition-colors group-hover:text-brand-700 sm:text-xl md:text-2xl">{{ $publication->title }}</h4>
+                                            @if ($publication->authors)
+                                                <p class="text-[13px] leading-relaxed font-bold text-ink-500">{{ $publication->authors }}</p>
+                                            @endif
+                                        @else
+                                            <div class="citation">{!! str($publication->citation)->sanitizeHtml() !!}</div>
                                         @endif
-                                        <div class="citation">{!! str($publication->citation)->sanitizeHtml() !!}</div>
+
                                         @if ($publication->link_url || $publication->file)
                                             <div class="flex flex-wrap gap-2">
                                                 @if ($publication->link_url)
@@ -114,7 +149,7 @@
                 @endforeach
 
                 @if ($showSearch)
-                    <div x-cloak x-show="(query !== '' || year !== '') && ! hasResults()" class="rounded-[2rem] border border-ink-200 bg-white p-10 text-center">
+                    <div x-cloak x-show="isFiltering() && ! hasResults()" class="rounded-[2rem] border border-ink-200 bg-white p-10 text-center">
                         <p class="font-bold text-ink-500">{{ __('site.publications.no_results') }}</p>
                         <button type="button" x-on:click="reset()" class="btn btn-primary mt-6">{{ __('site.publications.reset') }}</button>
                     </div>

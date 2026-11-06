@@ -247,13 +247,17 @@ it('round-trips a publication and its category to the publication list', functio
         ->assertHasNoFormErrors();
 
     $category = PublicationCategory::query()->latest('id')->firstOrFail();
-    $citation = '<p><strong>ZZ Author</strong>, B. (2025). <em>ZZ Title &amp; more</em>. <a href="https://doi.org/10.0/zz">Journal</a>.</p>';
 
     Livewire::test(CreatePublication::class)
         ->fillForm([
             'publication_category_id' => $category->id,
             'year' => 2025,
-            'citation' => $citation,
+            'title' => 'ZZ Title & more',
+            'authors' => 'ZZ Author, B., & Bahn, S.',
+            'venue' => 'ZZ Journal & Review',
+            'volume' => '12(3)',
+            'pages' => '45-67',
+            'location' => 'ZZ City, Korea',
             'link_url' => 'https://doi.org/10.0/zz-link',
             'file' => UploadedFile::fake()->create('paper.pdf', 50, 'application/pdf'),
             'sort' => 0,
@@ -265,16 +269,19 @@ it('round-trips a publication and its category to the publication list', functio
     $publication = Publication::query()->latest('id')->firstOrFail();
 
     Livewire::test(EditPublication::class, ['record' => $publication->getRouteKey()])
-        ->assertSchemaStateSet(['year' => 2025, 'link_url' => 'https://doi.org/10.0/zz-link', 'publication_category_id' => $category->id]);
+        ->assertSchemaStateSet([
+            'year' => 2025, 'title' => 'ZZ Title & more', 'venue' => 'ZZ Journal & Review',
+            'link_url' => 'https://doi.org/10.0/zz-link', 'publication_category_id' => $category->id,
+        ]);
 
     blockPage('zz-papers', [['type' => 'publication_list', 'data' => ['show_search' => true]]]);
 
     visitIn('ko', '/zz-papers')->assertOk()
-        ->assertSee(['ZZ 분류', '<strong>ZZ Author</strong>', '<em>ZZ Title &amp; more</em>', 'https://doi.org/10.0/zz', '2025', 'https://doi.org/10.0/zz-link', publicUrl($publication->file)], false);
+        ->assertSee(['ZZ 분류', 'ZZ Title & more', 'ZZ Author, B., & Bahn, S.', 'ZZ Journal & Review', 'Vol. 12(3)', 'pp. 45-67', 'ZZ City, Korea', '2025', 'https://doi.org/10.0/zz-link', publicUrl($publication->file)]);
     visitIn('en', '/zz-papers')->assertOk()->assertSee('ZZ Category');
 
-    // The client-side search compares against plain text, so entities in the citation must be decoded.
-    $this->get('/zz-papers')->assertSee('data-search="zz author, b. (2025). zz title &amp; more. journal."', false);
+    // The client-side search compares against plain text, so it gets the decoded parts in lower case.
+    $this->get('/zz-papers')->assertSee('data-search="zz author, b., &amp; bahn, s. zz title &amp; more zz journal &amp; review zz city, korea"', false);
 });
 
 it('round-trips a research area to the research block', function () {

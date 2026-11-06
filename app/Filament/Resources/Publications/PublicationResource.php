@@ -15,9 +15,11 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -49,10 +51,21 @@ class PublicationResource extends Resource
                         ->columnSpan(2),
                     TextInput::make('year')->numeric()->minValue(1990)->maxValue(2100)->default(now()->year),
                 ]),
-                RichEditor::make('citation')
-                    ->helperText('The full reference as it should appear, e.g. Authors (Year). Title. Journal, Volume(Issue), pages.')
-                    ->toolbarButtons(['bold', 'italic', 'underline', 'link', 'undo', 'redo'])
-                    ->required(),
+                Textarea::make('title')->rows(2)->required(),
+                Textarea::make('authors')
+                    ->rows(2)
+                    ->helperText('As printed in the paper, e.g. Song, Y., Bahn, S., & Yun, M. H.'),
+                TextInput::make('venue')
+                    ->label('Journal or proceedings')
+                    ->maxLength(255),
+                Grid::make(3)->schema([
+                    TextInput::make('volume')->label('Volume (issue)')->placeholder('44(5)')->maxLength(50),
+                    TextInput::make('pages')->label('Pages or article no.')->placeholder('671-684')->maxLength(50),
+                    TextInput::make('location')
+                        ->label('Place & dates')
+                        ->helperText('For conference papers, e.g. Boston, U.S.A., 22-26 Oct. 2012.')
+                        ->maxLength(255),
+                ]),
                 Grid::make(2)->schema([
                     TextInput::make('link_url')->label('Link (DOI or publisher page)')->url(),
                     FileUpload::make('file')
@@ -63,6 +76,15 @@ class PublicationResource extends Resource
                         ->acceptedFileTypes(['application/pdf'])
                         ->maxSize(20480),
                 ]),
+                Section::make('Original citation')
+                    ->description('The full reference imported from the old site. Only shown on the website when the title is empty.')
+                    ->schema([
+                        RichEditor::make('citation')
+                            ->hiddenLabel()
+                            ->toolbarButtons(['bold', 'italic', 'underline', 'link', 'undo', 'redo']),
+                    ])
+                    ->collapsible()
+                    ->collapsed(),
                 Grid::make(2)->schema([
                     TextInput::make('sort')
                         ->label('Order within the year')
@@ -81,7 +103,11 @@ class PublicationResource extends Resource
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->ordered())
             ->columns([
                 TextColumn::make('year')->sortable(),
-                TextColumn::make('citation')->html()->wrap()->searchable(),
+                TextColumn::make('title')
+                    ->wrap()
+                    ->placeholder('—')
+                    ->description(fn (Publication $record): ?string => collect([$record->authors, $record->venue])->filter()->implode(' · ') ?: null)
+                    ->searchable(['title', 'authors', 'venue', 'citation']),
                 TextColumn::make('category.name')->label('Category')->toggleable(),
                 ToggleColumn::make('is_visible')->label('Visible'),
             ])

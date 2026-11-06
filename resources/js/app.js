@@ -58,7 +58,7 @@ Alpine.data('lightbox', (photos = []) => ({
 }));
 
 /**
- * Client-side search and year filter for publication lists, with the category in view highlighted.
+ * Publication lists: one category at a time (tabs), with a search and year filter that looks across all of them.
  */
 Alpine.data('publicationFilter', () => ({
     query: '',
@@ -66,26 +66,23 @@ Alpine.data('publicationFilter', () => ({
     active: null,
 
     init() {
-        const categories = this.$root.querySelectorAll('[data-category]');
+        const categories = [...this.$root.querySelectorAll('[data-category]')];
+        const fromHash = categories.find((category) => `#${category.id}` === window.location.hash);
 
-        if (categories.length === 0 || !('IntersectionObserver' in window)) {
-            return;
+        this.active = (fromHash ?? categories[0])?.id ?? null;
+    },
+
+    select(id) {
+        this.active = id;
+        history.replaceState(null, '', `#${id}`);
+
+        if (window.innerWidth < 1024) {
+            this.$refs.list.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+    },
 
-        this.active = categories[0].id;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        this.active = entry.target.id;
-                    }
-                });
-            },
-            { rootMargin: '-30% 0px -60% 0px' },
-        );
-
-        categories.forEach((category) => observer.observe(category));
+    isFiltering() {
+        return this.query.trim() !== '' || this.year !== '';
     },
 
     matches(element) {

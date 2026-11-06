@@ -45,6 +45,8 @@ return [
         'no_results' => 'No publications match your search.',
         'reset' => 'Clear filters',
         'pdf' => 'PDF',
+        'volume' => 'Vol. :volume',
+        'pages' => 'pp. :pages',
         'link' => 'Link',
         'count' => ':count item|:count items',
     ],
