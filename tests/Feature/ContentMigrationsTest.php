@@ -49,9 +49,12 @@ it('gives a fresh install the hcd-lab pictures and the Wix members and alumni', 
         ->and(Page::query()->where('slug', 'home')->first()->content[0]['data']['background_image'])->toBe('site/hero-background.jpg');
 
     $this->get('/members')->assertOk()
-        ->assertSeeInOrder(['박사과정', 'Maulana Hamdani', '석박사 통합과정', 'Frensen Salim', '석사과정', 'Yoon Soyoon', '학부 연구생', 'Kang Donghee', 'Hong Kijun', 'Yang Nabeen'])
+        ->assertSeeInOrder(['박사과정', 'Frensen Salim', '석박사통합과정', 'Maulana Hamdani', '석사과정', 'Yoon Soyoon', '학부 연구생', 'Kang Donghee', 'Hong Kijun', 'Yang Nabeen'])
         ->assertDontSee(['Lee Sinhyoung', 'Ha Jiwoong']);
     $this->get('/alumni')->assertOk()->assertSee(['Ha Jiwoong', 'Mobile Banking Applications', 'Son Juhyun']);
+
+    // No longer listed on Wix: kept in the database, but hidden.
+    expect(Member::query()->where('slug', 'lee-sinhyoung')->first()->is_visible)->toBeFalse();
 
     expect(Member::query()->where('slug', 'sangwoo-bahn')->first()->sections)->toBe(require database_path('seeders/data/director.php'));
 });
@@ -98,7 +101,8 @@ it('brings existing members and alumni in line with the Wix pages, leaving the p
     Member::query()->where('slug', 'kang-donghee')->delete();
     Member::query()->where('slug', 'ha-jiwoong')->first()->update(['status' => MemberStatus::Current, 'graduation_year' => null, 'sections' => []]);
     MemberGroup::query()->where('name->en', 'Integrated M.S.-Ph.D. Students')->delete();
-    $leftWix = Member::factory()->create(['slug' => 'lee-sinhyoung', 'name' => ['en' => 'Lee Sinhyoung']]);
+    MemberGroup::query()->where('name->en', 'Ph.D. Students')->first()->update(['name' => ['ko' => '옛 이름', 'en' => 'Ph.D. Students']]);
+    Member::query()->where('slug', 'lee-sinhyoung')->first()->update(['is_visible' => true, 'name' => ['en' => 'Old name']]);
     $guest = Member::factory()->create(['slug' => 'zz-guest', 'name' => ['en' => 'ZZ Guest']]);
     $guestBefore = $guest->fresh()->getAttributes();
 
@@ -108,7 +112,9 @@ it('brings existing members and alumni in line with the Wix pages, leaving the p
         ->and(Member::query()->where('slug', 'ha-jiwoong')->first())
         ->status->toBe(MemberStatus::Alumni)
         ->graduation_year->toBe(2021)
-        ->and($leftWix->fresh()->is_visible)->toBeFalse()
+        ->and(Member::query()->where('slug', 'lee-sinhyoung')->first())
+        ->is_visible->toBeFalse()
+        ->name->toBe('Lee Sinhyoung')
         ->and($guest->fresh()->getAttributes())->toBe($guestBefore)
         ->and($professor->fresh()->getAttributes())->toBe($professorBefore);
 
@@ -118,10 +124,11 @@ it('brings existing members and alumni in line with the Wix pages, leaving the p
 
     $groups = MemberGroup::query()->orderBy('sort')->get()->map(fn (MemberGroup $group): string => $group->getTranslation('name', 'en'));
     expect($groups->all())->toBe(['Director', 'Ph.D. Students', 'Integrated M.S.-Ph.D. Students', 'Post-M.S. Researchers', 'M.S. Students', 'Undergraduate Students'])
-        ->and(Member::query()->where('slug', 'frensen-salim')->first()->group->getTranslation('name', 'en'))->toBe('Integrated M.S.-Ph.D. Students');
+        ->and(Member::query()->where('slug', 'maulana-hamdani')->first()->group->getTranslation('name', 'ko'))->toBe('석박사통합과정')
+        ->and(Member::query()->where('slug', 'frensen-salim')->first()->group->getTranslation('name', 'ko'))->toBe('박사과정');
 
     $this->get('/members')->assertOk()
-        ->assertSeeInOrder(['Maulana Hamdani', 'Frensen Salim', 'Yoon Soyoon', 'Kang Donghee', 'Hong Kijun', 'Yang Nabeen'])
+        ->assertSeeInOrder(['Frensen Salim', 'Maulana Hamdani', 'Yoon Soyoon', 'Kang Donghee', 'Hong Kijun', 'Yang Nabeen'])
         ->assertDontSee(['Lee Sinhyoung', 'Ha Jiwoong']);
     $this->get('/alumni')->assertOk()->assertSee(['Ha Jiwoong', 'Kim Jihee']);
 });

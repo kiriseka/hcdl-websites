@@ -190,6 +190,7 @@ class ContentSeeder extends Seeder
                 'graduation_year' => $member['graduation_year'] ?? null,
                 'sections' => ($member['sections'] ?? null) === 'director' ? $directorSections : ($member['sections'] ?? []),
                 'links' => [],
+                'is_visible' => $member['is_visible'] ?? true,
                 'sort' => $sort + 1,
             ]);
 

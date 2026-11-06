@@ -9,18 +9,13 @@ use Illuminate\Support\Facades\Storage;
  * Brings existing sites in line with the current members and alumni on the lab's Wix pages, as recorded in
  * database/seeders/data/members.php (the same file ContentSeeder builds fresh installs from).
  *
- * Every student and alumnus in that file is created or overwritten, photo and list order included. The
- * professor (the "director" group) is left exactly as it is. People seeded earlier who are no longer listed on
- * Wix are hidden, not deleted; anyone else added in the admin panel is untouched. On an empty database
- * (migrate:fresh --seed) this does nothing and the seeder creates everyone.
+ * Every student and alumnus in that file is created or overwritten, photo, visibility and list order included.
+ * People no longer listed on Wix stay in the file (and the database) but are hidden. The professor (the
+ * "director" group) and anyone added only in the admin panel are left exactly as they are. On an empty
+ * database (migrate:fresh --seed) this does nothing and the seeder creates everyone.
  */
 return new class extends Migration
 {
-    /**
-     * Seeded earlier, but no longer on the Wix members or alumni pages.
-     */
-    private const NO_LONGER_LISTED = ['lee-sinhyoung'];
-
     /**
      * Run the migrations.
      */
@@ -50,7 +45,7 @@ return new class extends Migration
                 'interests' => $this->json($member['interests'] ?? null),
                 'graduation_year' => $member['graduation_year'] ?? null,
                 'sections' => $this->json($member['sections'] ?? []),
-                'is_visible' => true,
+                'is_visible' => $member['is_visible'] ?? true,
                 'sort' => $index + 1,
                 'updated_at' => now(),
             ];
@@ -66,8 +61,6 @@ return new class extends Migration
                 ]);
             }
         }
-
-        DB::table('members')->whereIn('slug', self::NO_LONGER_LISTED)->update(['is_visible' => false, 'updated_at' => now()]);
     }
 
     /**
@@ -81,7 +74,8 @@ return new class extends Migration
     }
 
     /**
-     * Find each group by its English name, adding missing ones right after the group listed before them.
+     * Find each group by its English name and set its Korean name, adding missing ones right after the group
+     * listed before them.
      *
      * @param  array<string, array<string, string>>  $groups
      * @return array<string, int>
@@ -94,7 +88,9 @@ return new class extends Migration
         foreach ($groups as $key => $name) {
             $id = DB::table('member_groups')->where('name->en', $name['en'])->value('id');
 
-            if ($id === null) {
+            if ($id !== null) {
+                DB::table('member_groups')->where('id', $id)->update(['name' => $this->json($name), 'updated_at' => now()]);
+            } else {
                 $after = $previousId
                     ? (int) DB::table('member_groups')->where('id', $previousId)->value('sort')
                     : (int) DB::table('member_groups')->max('sort');
